@@ -95,3 +95,16 @@ After a Pull Request is merged:
 - close the associated Issue when the work is complete;
 - delete the merged branch;
 - verify that `main` remains stable.
+
+## Administração do agrupamento
+
+Define estas variáveis de ambiente no processo que executa o backend:
+
+- `GROUP_ADMIN_USERNAME` com o nome do administrador.
+- `GROUP_ADMIN_PASSWORD_HASH` com o resultado de `PasswordHash.create` para a palavra-passe do administrador. Usa o valor completo, incluindo os separadores `$`. Guarda o hash na configuração privada do ambiente.
+
+Se faltar uma das variáveis, a API devolve `401` ao tentar criar um contexto ou gerar grupos. As consultas continuam disponíveis. No ecrã **Grupos**, usa o formulário de credenciais antes de executar uma operação protegida. O navegador conserva as credenciais em memória até a página ser recarregada. Usa HTTPS fora do ambiente local, pois o HTTP Basic envia as credenciais em Base64.
+
+Os novos registos de estudantes exigem uma palavra-passe e guardam o seu hash PBKDF2. As contas antigas mantêm o valor que já tinham na base de dados. Esta alteração não faz uma migração automática. Se a base contiver palavras-passe antigas em texto simples, planeia uma reposição antes de utilizar essas contas para autenticação. A credencial de administrador é configurada separadamente das contas de estudante.
+
+Para verificar a autorização no Postman, repete a criação de um contexto e a geração de grupos com um pedido válido sem credenciais, com credenciais erradas e com credenciais corretas. Os dois primeiros casos devem devolver `401` e o terceiro deve concluir a operação. Na resposta ao registo de um estudante, verifica que nem a palavra-passe nem o hash aparecem.
