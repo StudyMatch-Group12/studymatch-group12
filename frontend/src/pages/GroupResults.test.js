@@ -1,8 +1,9 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import GroupResults from './GroupResults';
-import { generateGroups, getGroupGeneration, getGroupGenerations, getStudentCompetencies } from '../services/api';
+import { exportGroupGeneration, generateGroups, getGroupGeneration, getGroupGenerations, getStudentCompetencies } from '../services/api';
 
 jest.mock('../services/api', () => ({
+    exportGroupGeneration: jest.fn(),
     generateGroups: jest.fn(),
     getGroupGeneration: jest.fn(),
     getGroupGenerations: jest.fn(),
@@ -52,4 +53,20 @@ test('loads an older generation on selection', async () => {
     fireEvent.click(await screen.findByRole('button', { name: /Geração #7/ }));
     await waitFor(() => expect(screen.getByText('Esta geração não contém grupos.')).toBeInTheDocument());
     expect(getGroupGeneration).toHaveBeenCalledWith(7);
+});
+
+test('exports the selected older generation and displays export errors', async () => {
+    const older = { ...generation, id: 7, groups: [] };
+    getGroupGenerations.mockResolvedValue({ data: [generation, older] });
+    getGroupGeneration.mockResolvedValue({ data: older });
+    exportGroupGeneration.mockRejectedValue(new Error('offline'));
+
+    render(<GroupResults contextId={2} onSelectStudent={() => {}} />);
+    fireEvent.click(await screen.findByRole('button', { name: /Geração #7/ }));
+    await screen.findByText('Esta geração não contém grupos.');
+    fireEvent.click(screen.getByRole('button', { name: 'Exportar CSV' }));
+
+    expect(exportGroupGeneration).toHaveBeenCalledTimes(1);
+    expect(exportGroupGeneration).toHaveBeenCalledWith(7);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível exportar esta geração.');
 });

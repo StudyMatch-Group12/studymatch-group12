@@ -43,4 +43,7 @@ export const getGroupGeneration = (generationId) =>
 export const generateGroups = (contextId) =>
     api.post(`/grouping-contexts/${contextId}/generations`);
 
+export const exportGroupGeneration = (generationId) =>
+    api.get(`/group-generations/${generationId}/csv`, { responseType: 'blob' });
+
 export default api;
