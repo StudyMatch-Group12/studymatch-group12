@@ -70,7 +70,9 @@ export default function GroupResults({ contextId, onSelectStudent }) {
             setGenerations(current => [data, ...current]);
             setSelected(data);
         } catch (err) {
-            setError(err.response?.data?.detail || 'Não foi possível gerar os grupos.');
+            setError(err.response?.status === 401
+                ? 'Indica credenciais de administrador válidas para gerar os grupos.'
+                : err.response?.data?.detail || 'Não foi possível gerar os grupos.');
         } finally {
             setBusy(false);
         }
