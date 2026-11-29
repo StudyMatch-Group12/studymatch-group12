@@ -17,7 +17,10 @@ public final class GroupGenerationDtos {
 
     public record GroupResponse(
         int number,
-        List<StudentResponse> members
+        List<StudentResponse> members,
+        Double meanScore,
+        Double scoreSpread,
+        List<Long> complementaryCompetencyIds
     ) {}
 
     public record GenerationResponse(

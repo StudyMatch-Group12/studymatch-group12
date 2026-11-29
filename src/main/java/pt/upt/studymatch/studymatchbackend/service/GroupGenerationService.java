@@ -64,12 +64,24 @@ public class GroupGenerationService {
             generations.save(new GroupGeneration(context));
 
         List<GroupAssignment> newAssignments = new ArrayList<>();
+        Map<Long, GroupMatcher.Candidate> candidatesById = candidates.stream()
+            .collect(Collectors.toMap(GroupMatcher.Candidate::studentId, candidate -> candidate));
+        Set<Long> competencyIds = candidates.stream()
+            .flatMap(candidate -> candidate.levels().keySet().stream())
+            .collect(Collectors.toCollection(TreeSet::new));
         for (int i = 0; i < groups.size(); i++) {
+            var indicator = GroupExplanation.calculate(groups.get(i).stream()
+                .map(candidatesById::get).toList(), competencyIds);
+            String complementaryIds = indicator.complementaryCompetencyIds().stream()
+                .map(String::valueOf).collect(Collectors.joining(","));
             for (Long studentId : groups.get(i)) {
                 newAssignments.add(new GroupAssignment(
                     generation,
                     studentsById.get(studentId),
-                    i + 1
+                    i + 1,
+                    indicator.mean(),
+                    indicator.spread(),
+                    complementaryIds
                 ));
             }
         }
@@ -122,12 +134,14 @@ public class GroupGenerationService {
             GroupGeneration generation) {
         Map<Integer, List<StudentResponse>> grouped =
             new TreeMap<>();
+        Map<Integer, GroupAssignment> indicators = new HashMap<>();
 
         for (GroupAssignment assignment : assignments
                 .findByGenerationIdOrderByGroupNumberAscIdAsc(
                     generation.getId()
                 )) {
             Estudante student = assignment.getStudent();
+            indicators.putIfAbsent(assignment.getGroupNumber(), assignment);
             grouped.computeIfAbsent(
                 assignment.getGroupNumber(),
                 ignored -> new ArrayList<>()
@@ -142,7 +156,10 @@ public class GroupGenerationService {
         List<GroupResponse> groups = grouped.entrySet().stream()
             .map(entry -> new GroupResponse(
                 entry.getKey(),
-                List.copyOf(entry.getValue())
+                List.copyOf(entry.getValue()),
+                indicators.get(entry.getKey()).getMeanScore(),
+                indicators.get(entry.getKey()).getScoreSpread(),
+                parseIds(indicators.get(entry.getKey()).getComplementaryCompetencyIds())
             ))
             .toList();
 
@@ -154,5 +171,10 @@ public class GroupGenerationService {
             generation.getGeneratedAt(),
             groups
         );
+    }
+
+    private List<Long> parseIds(String ids) {
+        if (ids == null || ids.isBlank()) return List.of();
+        return Arrays.stream(ids.split(",")).map(Long::valueOf).toList();
     }
 }
