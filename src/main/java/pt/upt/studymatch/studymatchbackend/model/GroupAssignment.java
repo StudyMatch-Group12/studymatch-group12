@@ -25,17 +25,35 @@ public class GroupAssignment {
     @Column(nullable = false)
     private int groupNumber;
 
+    private Double meanScore;
+    private Double scoreSpread;
+    @Column(length = 4000)
+    private String complementaryCompetencyIds;
+
     protected GroupAssignment() {}
+
+    public GroupAssignment(GroupGeneration generation, Estudante student, int groupNumber) {
+        this(generation, student, groupNumber, null, null, null);
+    }
 
     public GroupAssignment(
             GroupGeneration generation,
             Estudante student,
-            int groupNumber) {
+            int groupNumber,
+            Double meanScore,
+            Double scoreSpread,
+            String complementaryCompetencyIds) {
         this.generation = generation;
         this.student = student;
         this.groupNumber = groupNumber;
+        this.meanScore = meanScore;
+        this.scoreSpread = scoreSpread;
+        this.complementaryCompetencyIds = complementaryCompetencyIds;
     }
 
     public Estudante getStudent() { return student; }
     public int getGroupNumber() { return groupNumber; }
+    public Double getMeanScore() { return meanScore; }
+    public Double getScoreSpread() { return scoreSpread; }
+    public String getComplementaryCompetencyIds() { return complementaryCompetencyIds; }
 }
