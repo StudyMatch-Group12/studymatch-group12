@@ -6,6 +6,8 @@ scan:
     - ".mvn"
     - "src/test"
     - "docs"
+    # O 2.º scan não deve analisar o relatório gerado pelo 1.º.
+    - "drogonsec-report.*"
 
 engines:
   sast:

@@ -16,13 +16,23 @@ O scan só informa e não bloqueia o Pull Request. Mesmo que encontre vulnerabil
 
 ## Como ver o resultado
 
-Em cada Pull Request, o workflow escreve um comentário com o número de avisos por severidade (Critical, High, Medium e Low). Em cada novo push, esse mesmo comentário é atualizado. O resumo também aparece na página da execução, no separador **Actions**.
+Em cada Pull Request, o workflow escreve um comentário com:
+
+- o número de avisos por severidade (Critical, High, Medium e Low);
+- **Resolver primeiro**: os pacotes com vulnerabilidades, um por linha, com a versão atual, a versão que corrige todos os avisos desse pacote e de onde vem (por exemplo `via react-scripts`);
+- **Ficheiros afetados**: quantos avisos tem cada ficheiro, por severidade;
+- **Código**: os avisos no código, com o ficheiro, a linha e como corrigir;
+- a lista completa dos avisos de dependências, numa secção expansível, com o link para cada CVE.
+
+Em cada novo push, esse mesmo comentário é atualizado. O resumo também aparece na página da execução, no separador **Actions**.
+
+O comentário é montado pelo script `.github/scripts/scan-comment.js`, a partir do relatório em JSON. Os testes do script correm com `node .github/scripts/scan-comment.test.js`.
 
 Para ver o relatório completo:
 
 1. No GitHub, abre o separador **Actions** e escolhe a execução do **Security Scan**.
 2. Em **Artifacts**, descarrega o `drogonsec-report`.
-3. Abre o ficheiro `drogonsec-report.html` no browser.
+3. Abre o ficheiro `drogonsec-report.html` no browser. O `drogonsec-report.json` tem os mesmos dados em formato JSON.
 
 O relatório fica disponível durante 14 dias.
 
