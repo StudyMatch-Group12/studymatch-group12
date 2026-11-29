@@ -32,14 +32,19 @@ jobs:
         # O Drogonsec termina com erro quando encontra vulnerabilidades
         # HIGH ou CRITICAL. Nesta versão o scan só informa e não bloqueia o PR.
         continue-on-error: true
-        run: >
-          docker run --rm
-          --user "$(id -u):$(id -g)"
-          -v "$PWD":/scan
-          -v "$HOME/.m2/repository":/m2/repository:ro
-          -e MAVEN_OPTS=-Dmaven.repo.local=/m2/repository
-          ghcr.io/filipi86/drogonsec:3e8b5a685ec0944d1cedd6b7f4c905bf8ccd4dc7
-          scan /scan --format html --output /scan/drogonsec-report.html
+        run: |
+          scan() {
+            docker run --rm \
+              --user "$(id -u):$(id -g)" \
+              -v "$PWD":/scan \
+              -v "$HOME/.m2/repository":/m2/repository:ro \
+              -e MAVEN_OPTS=-Dmaven.repo.local=/m2/repository \
+              ghcr.io/filipi86/drogonsec:3e8b5a685ec0944d1cedd6b7f4c905bf8ccd4dc7 \
+              scan /scan --format "$1" --output "/scan/drogonsec-report.$1"
+          }
+          # HTML para ler no browser, JSON para montar o comentário do PR.
+          scan html || true
+          scan json || true
 
       - name: Resumir o resultado do scan
         id: resumo
@@ -132,6 +137,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: drogonsec-report
-          path: drogonsec-report.html
+          path: |
+            drogonsec-report.html
+            drogonsec-report.json
           if-no-files-found: warn
           retention-days: 14
