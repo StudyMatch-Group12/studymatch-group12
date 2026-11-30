@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { buildStudentQueryParams } from '../utils/studentFilters';
+import { groupingConfig } from '../utils/groupingAuth';
 
 const api = axios.create({
     baseURL: '/api',
@@ -32,7 +33,7 @@ export const getGroupingContexts = () =>
     api.get('/grouping-contexts');
 
 export const createGroupingContext = (data) =>
-    api.post('/grouping-contexts', data);
+    api.post('/grouping-contexts', data, groupingConfig());
 
 export const getGroupGenerations = (contextId) =>
     api.get(`/grouping-contexts/${contextId}/generations`);
@@ -41,7 +42,7 @@ export const getGroupGeneration = (generationId) =>
     api.get(`/group-generations/${generationId}`);
 
 export const generateGroups = (contextId) =>
-    api.post(`/grouping-contexts/${contextId}/generations`);
+    api.post(`/grouping-contexts/${contextId}/generations`, undefined, groupingConfig());
 
 export const exportGroupGeneration = (generationId) =>
     api.get(`/group-generations/${generationId}/csv`, { responseType: 'blob' });

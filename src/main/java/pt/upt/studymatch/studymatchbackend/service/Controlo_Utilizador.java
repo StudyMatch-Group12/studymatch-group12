@@ -68,10 +68,10 @@ public class Controlo_Utilizador {
         estudante.setNumeroEstudante(estudante.getNumeroEstudante().trim());
         estudante.setNome(estudante.getNome().trim());
 
-        // Se a password não tiver sido definida no registo, define uma password padrão provisória (confirmar com a professora)
-        if (estudante.getPassword() == null || estudante.getPassword().isEmpty()) {
-            estudante.setPassword("TroqueAPassword");
+        if (estudante.getPassword() == null || estudante.getPassword().isBlank()) {
+            throw new IllegalArgumentException("A palavra-passe é obrigatória.");
         }
+        estudante.setPassword(PasswordHash.create(estudante.getPassword()));
 
         // Persistência na BD
         return estudanteRepository.save(estudante);
