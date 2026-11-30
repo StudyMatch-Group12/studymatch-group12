@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class GroupCsvExporterTest {
     @Test void quotesUnicodeAndFormulaCells() {
         var generation = new GenerationResponse(1L, 2L, "Projeto, Á", LocalDateTime.now(), List.of(
-            new GroupResponse(1, List.of(new StudentResponse(3L, "=Ana \"A\"", "001", "EI")))));
+                new GroupResponse(1, List.of(new StudentResponse(3L, "=Ana \"A\"", "001", "EI")), null, null, List.of())));
         String csv = new String(new GroupCsvExporter().export(generation), StandardCharsets.UTF_8);
         assertTrue(csv.startsWith("\uFEFFatividade,grupo,numero_estudante,nome\r\n"));
         assertTrue(csv.contains("\"Projeto, Á\",1,\"001\",\"'=Ana \"\"A\"\"\"\r\n"));
@@ -24,7 +24,7 @@ class GroupCsvExporterTest {
 
     @Test void neutralizesFormulasAfterLeadingWhitespace() {
         var generation = new GenerationResponse(1L, 2L, "  =Atividade", LocalDateTime.now(), List.of(
-            new GroupResponse(1, List.of(new StudentResponse(3L, "\t@Nome", "  +001", "EI")))));
+                new GroupResponse(1, List.of(new StudentResponse(3L, "\t@Nome", "  +001", "EI")), null, null, List.of())));
         String csv = new String(new GroupCsvExporter().export(generation), StandardCharsets.UTF_8);
         assertTrue(csv.contains("\"'  =Atividade\""));
         assertTrue(csv.contains("\"'  +001\""));
