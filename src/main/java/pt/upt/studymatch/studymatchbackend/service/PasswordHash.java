@@ -8,11 +8,12 @@ import javax.crypto.spec.PBEKeySpec;
 
 public final class PasswordHash {
     private static final int ITERATIONS = 210_000;
+    private static final SecureRandom RANDOM = new SecureRandom();
     private PasswordHash() {}
 
     public static String create(String password) {
         byte[] salt = new byte[16];
-        new SecureRandom().nextBytes(salt);
+        RANDOM.nextBytes(salt);
         return "pbkdf2$" + ITERATIONS + "$" + Base64.getEncoder().encodeToString(salt)
             + "$" + Base64.getEncoder().encodeToString(derive(password, salt, ITERATIONS));
     }
