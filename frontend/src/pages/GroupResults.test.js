@@ -166,7 +166,7 @@ test('reports unauthorized generation and allows retry', async () => {
     );
 
     expect(await screen.findByRole('alert'))
-        .toHaveTextContent('Credenciais inválidas');
+        .toHaveTextContent('Indica credenciais de administrador válidas');
 
     fireEvent.click(
         screen.getByRole('button', { name: 'Gerar grupos' })
@@ -206,4 +206,21 @@ test('exports the selected generation', async () => {
     } finally {
         click.mockRestore();
     }
+});
+
+test('exports the selected older generation and displays export errors', async () => {
+    const older = { ...generation, id: 7, groups: [] };
+    getGroupGenerations.mockResolvedValue({ data: [generation, older] });
+    getGroupGeneration.mockResolvedValue({ data: older });
+    exportGroupGeneration.mockRejectedValue(new Error('offline'));
+
+    render(<GroupResults contextId={2} onSelectStudent={() => {}} />);
+    fireEvent.click(await screen.findByRole('button', { name: /Geração #7/ }));
+    await screen.findByText('Esta geração não contém grupos.');
+    fireEvent.click(screen.getByRole('button', { name: 'Exportar CSV' }));
+
+    expect(exportGroupGeneration).toHaveBeenCalledTimes(1);
+    expect(exportGroupGeneration).toHaveBeenCalledWith(7);
+    expect(await screen.findByRole('alert'))
+        .toHaveTextContent('Não foi possível exportar esta geração.');
 });

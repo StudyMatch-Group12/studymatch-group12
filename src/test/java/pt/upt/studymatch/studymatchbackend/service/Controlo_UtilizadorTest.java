@@ -39,7 +39,12 @@ public class Controlo_UtilizadorTest {
 
         when(estudanteRepository.findByNumeroEstudante("3000123")).thenReturn(Optional.empty());
         when(estudanteRepository.findByEmail("joao@upt.pt")).thenReturn(Optional.empty());
-        when(estudanteRepository.save(any(Estudante.class))).thenReturn(novoEstudante);
+        when(estudanteRepository.save(any(Estudante.class))).thenAnswer(invocation -> {
+            Estudante estudante = invocation.getArgument(0);
+            assertNotEquals("senha123", estudante.getPassword());
+            assertTrue(PasswordHash.matches("senha123", estudante.getPassword()));
+            return estudante;
+        });
 
         Estudante guardado = controloUtilizador.registarEstudante(novoEstudante);
 

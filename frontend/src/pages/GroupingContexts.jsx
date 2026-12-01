@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import GroupingCredentials from '../components/GroupingCredentials';
-
 import {
     searchStudents,
     getGroupingContexts,
@@ -68,8 +67,9 @@ export default function GroupingContexts({ onSelectContext }) {
             onSelectContext(response.data.id);
         } catch (err) {
             setError(
-                err.response?.data?.detail ||
-                'Não foi possível criar o contexto.'
+                err.response?.status === 401
+                    ? 'Indica credenciais de administrador válidas para criar o contexto.'
+                    : err.response?.data?.detail || 'Não foi possível criar o contexto.'
             );
         } finally {
             setSaving(false);

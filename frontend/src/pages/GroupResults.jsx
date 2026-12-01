@@ -95,7 +95,7 @@ export default function GroupResults({ contextId, onSelectStudent }) {
         } catch (err) {
             setError(
                 err.response?.status === 401
-                    ? 'Credenciais inválidas ou em falta.'
+                    ? 'Indica credenciais de administrador válidas para gerar os grupos.'
                     : err.response?.data?.detail || 'Não foi possível gerar os grupos.'
             );
         } finally {
@@ -130,7 +130,7 @@ export default function GroupResults({ contextId, onSelectStudent }) {
                         </>
                     )}
                     {selected && (
-                        <div>
+                        <div key={selected.id}>
                             <h3>{selected.contextName} — geração #{selected.id}</h3>
                             <ExportGenerationButton generationId={selected.id} disabled={busy} />
                             {selected.groups.length === 0 ? <p>Esta geração não contém grupos.</p> :
