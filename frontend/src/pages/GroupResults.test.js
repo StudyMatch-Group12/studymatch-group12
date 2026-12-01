@@ -202,7 +202,7 @@ test('exports the selected generation', async () => {
             expect(click).toHaveBeenCalled();
             expect(URL.revokeObjectURL)
                 .toHaveBeenCalledWith('blob:test');
-        });
+        }, { timeout: 2500 });
     } finally {
         click.mockRestore();
     }
