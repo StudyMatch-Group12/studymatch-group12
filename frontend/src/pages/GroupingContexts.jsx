@@ -80,7 +80,6 @@ export default function GroupingContexts({ onSelectContext }) {
         <main className="students-page">
             <h2>Contextos de agrupamento</h2>
             <GroupingCredentials />
-
             {loading && <p>A carregar…</p>}
             {(loadError || error) && <p role="alert">{loadError || error}</p>}
 

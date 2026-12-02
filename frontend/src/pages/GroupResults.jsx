@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { generateGroups, getGroupGeneration, getGroupGenerations, getStudentCompetencies } from '../services/api';
+import {
+    generateGroups,
+    getGroupGeneration,
+    getGroupGenerations,
+    getStudentCompetencies,
+    getCompetencies,
+} from '../services/api';
 import ExportGenerationButton from '../components/ExportGenerationButton';
 
 function GroupMember({ member, onSelectStudent }) {
@@ -49,6 +55,22 @@ export default function GroupResults({ contextId, onSelectStudent }) {
         return () => { active = false; };
     }, [contextId]);
 
+    useEffect(() => {
+        let active = true;
+
+        getCompetencies()
+            .then(({ data }) => {
+                if (active) {
+                    setCompetencyNames(
+                        Object.fromEntries(data.map(item => [item.id, item.nome]))
+                    );
+                }
+            })
+            .catch(() => {});
+
+        return () => { active = false; };
+    }, []);
+
     const selectGeneration = async (id) => {
         setBusy(true);
         setError('');
@@ -71,13 +93,17 @@ export default function GroupResults({ contextId, onSelectStudent }) {
             setGenerations(current => [data, ...current]);
             setSelected(data);
         } catch (err) {
-            setError(err.response?.status === 401
-                ? 'Indica credenciais de administrador válidas para gerar os grupos.'
-                : err.response?.data?.detail || 'Não foi possível gerar os grupos.');
+            setError(
+                err.response?.status === 401
+                    ? 'Indica credenciais de administrador válidas para gerar os grupos.'
+                    : err.response?.data?.detail || 'Não foi possível gerar os grupos.'
+            );
         } finally {
             setBusy(false);
         }
     };
+
+    const [competencyNames, setCompetencyNames] = useState({});
 
     return (
         <section aria-label="Resultados dos grupos">
@@ -86,7 +112,9 @@ export default function GroupResults({ contextId, onSelectStudent }) {
             {error && <p role="alert">{error}</p>}
             {!loading && (
                 <>
-                    <button type="button" disabled={busy} onClick={createGeneration}>Gerar grupos</button>
+                    <button type="button" disabled={busy} onClick={createGeneration}>
+                        {busy ? 'A processar…' : 'Gerar grupos'}
+                    </button>
                     {generations.length === 0 ? <p>Ainda não existem gerações para este contexto.</p> : (
                         <>
                             <h3>Gerações anteriores</h3>
@@ -109,6 +137,16 @@ export default function GroupResults({ contextId, onSelectStudent }) {
                                 selected.groups.map(group => (
                                     <section key={group.number}>
                                         <h4>Grupo {group.number}</h4>
+                                        {group.meanScore != null && (
+                                            <p>
+                                                Média: {group.meanScore.toFixed(2)}/5;
+                                                diferença entre pontuações: {group.scoreSpread.toFixed(2)}.
+                                                Competências complementares:{' '}
+                                                {(group.complementaryCompetencyIds || [])
+                                                    .map(id => competencyNames[id] || `#${id}`)
+                                                    .join(', ') || 'nenhuma'}.
+                                            </p>
+                                        )}
                                         <ul>{group.members.map(member => (
                                             <GroupMember key={member.id} member={member} onSelectStudent={onSelectStudent} />
                                         ))}</ul>
