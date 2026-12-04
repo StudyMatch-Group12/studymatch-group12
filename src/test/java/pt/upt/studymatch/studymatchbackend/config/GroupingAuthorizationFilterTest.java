@@ -58,6 +58,54 @@ class GroupingAuthorizationFilterTest {
         }
     }
 
+    @Test void rejectsUnsupportedSchemeMissingSeparatorAndEmptyUsername() throws Exception {
+        for (String header : new String[]{"Bearer token", "Basic " + Base64.getEncoder().encodeToString(
+                "admin".getBytes(StandardCharsets.UTF_8)), basic("", "segredo")}) {
+            var request = new MockHttpServletRequest("POST", "/api/grouping-contexts");
+            request.addHeader("Authorization", header);
+            var response = new MockHttpServletResponse();
+            var chain = new MockFilterChain();
+            filter.doFilter(request, response, chain);
+            assertEquals(401, response.getStatus());
+            assertEquals("Basic realm=\"StudyMatch groups\"", response.getHeader("WWW-Authenticate"));
+            assertNull(chain.getRequest(), "Unauthorized request must not reach MVC");
+        }
+    }
+
+    @Test void partialServerConfigurationAlsoFailsClosed() throws Exception {
+        for (var configured : new GroupingAuthorizationFilter[]{
+            new GroupingAuthorizationFilter("admin", ""),
+            new GroupingAuthorizationFilter("", PasswordHash.create("segredo"))}) {
+            var request = new MockHttpServletRequest("POST", "/api/grouping-contexts");
+            request.addHeader("Authorization", basic("admin", "segredo"));
+            var response = new MockHttpServletResponse();
+            configured.doFilter(request, response, new MockFilterChain());
+            assertEquals(401, response.getStatus());
+        }
+    }
+
+    @Test void protectsRoutesUnderServletContextAndMalformedEncoding() throws Exception {
+        var request = new MockHttpServletRequest("POST", "/studymatch/api/grouping-contexts");
+        request.setContextPath("/studymatch");
+        var response = new MockHttpServletResponse();
+        filter.doFilter(request, response, new MockFilterChain());
+        assertEquals(401, response.getStatus());
+        request = new MockHttpServletRequest("POST", "/api/grouping-contexts%ZZ");
+        response = new MockHttpServletResponse();
+        filter.doFilter(request, response, new MockFilterChain());
+        assertEquals(401, response.getStatus());
+    }
+
+    @Test void unrelatedPostsAndPreflightRemainPublic() throws Exception {
+        for (var request : new MockHttpServletRequest[]{
+            new MockHttpServletRequest("POST", "/api/estudantes"),
+            new MockHttpServletRequest("OPTIONS", "/api/grouping-contexts")}) {
+            var chain = new MockFilterChain();
+            filter.doFilter(request, new MockHttpServletResponse(), chain);
+            assertNotNull(chain.getRequest());
+        }
+    }
+
     private String basic(String user, String password) {
         return "Basic " + Base64.getEncoder().encodeToString((user + ":" + password).getBytes(StandardCharsets.UTF_8));
     }
