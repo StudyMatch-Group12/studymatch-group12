@@ -1,0 +1,1782 @@
+{
+  "total": {
+    "INSTRUCTION": {
+      "missed": 704,
+      "covered": 2863,
+      "total": 3567,
+      "percent": 80.26
+    },
+    "BRANCH": {
+      "missed": 65,
+      "covered": 201,
+      "total": 266,
+      "percent": 75.56
+    },
+    "LINE": {
+      "missed": 177,
+      "covered": 690,
+      "total": 867,
+      "percent": 79.58
+    },
+    "COMPLEXITY": {
+      "missed": 150,
+      "covered": 252,
+      "total": 402,
+      "percent": 62.69
+    },
+    "METHOD": {
+      "missed": 86,
+      "covered": 183,
+      "total": 269,
+      "percent": 68.03
+    },
+    "CLASS": {
+      "missed": 5,
+      "covered": 45,
+      "total": 50,
+      "percent": 90
+    }
+  },
+  "classes": [
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/controller/ColdStartController",
+      "INSTRUCTION": {
+        "missed": 26,
+        "covered": 9,
+        "total": 35,
+        "percent": 25.71
+      },
+      "LINE": {
+        "missed": 7,
+        "covered": 4,
+        "total": 11,
+        "percent": 36.36
+      },
+      "COMPLEXITY": {
+        "missed": 2,
+        "covered": 1,
+        "total": 3,
+        "percent": 33.33
+      },
+      "METHOD": {
+        "missed": 2,
+        "covered": 1,
+        "total": 3,
+        "percent": 33.33
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/controller/HealthCheckController",
+      "INSTRUCTION": {
+        "missed": 42,
+        "covered": 6,
+        "total": 48,
+        "percent": 12.5
+      },
+      "LINE": {
+        "missed": 8,
+        "covered": 3,
+        "total": 11,
+        "percent": 27.27
+      },
+      "COMPLEXITY": {
+        "missed": 1,
+        "covered": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "METHOD": {
+        "missed": 1,
+        "covered": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/controller/EstudanteController",
+      "INSTRUCTION": {
+        "missed": 81,
+        "covered": 6,
+        "total": 87,
+        "percent": 6.9
+      },
+      "LINE": {
+        "missed": 14,
+        "covered": 3,
+        "total": 17,
+        "percent": 17.65
+      },
+      "COMPLEXITY": {
+        "missed": 6,
+        "covered": 1,
+        "total": 7,
+        "percent": 14.29
+      },
+      "METHOD": {
+        "missed": 6,
+        "covered": 1,
+        "total": 7,
+        "percent": 14.29
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/controller/GroupingContextController",
+      "INSTRUCTION": {
+        "missed": 4,
+        "covered": 16,
+        "total": 20,
+        "percent": 80
+      },
+      "LINE": {
+        "missed": 1,
+        "covered": 5,
+        "total": 6,
+        "percent": 83.33
+      },
+      "COMPLEXITY": {
+        "missed": 1,
+        "covered": 3,
+        "total": 4,
+        "percent": 75
+      },
+      "METHOD": {
+        "missed": 1,
+        "covered": 3,
+        "total": 4,
+        "percent": 75
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/controller/GroupGenerationController",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 53,
+        "total": 53,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 12,
+        "total": 12,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 5,
+        "total": 5,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 5,
+        "total": 5,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/controller/CompetenciaController",
+      "INSTRUCTION": {
+        "missed": 26,
+        "covered": 9,
+        "total": 35,
+        "percent": 25.71
+      },
+      "LINE": {
+        "missed": 7,
+        "covered": 4,
+        "total": 11,
+        "percent": 36.36
+      },
+      "COMPLEXITY": {
+        "missed": 2,
+        "covered": 1,
+        "total": 3,
+        "percent": 33.33
+      },
+      "METHOD": {
+        "missed": 2,
+        "covered": 1,
+        "total": 3,
+        "percent": 33.33
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/controller/AcademicHistoryController",
+      "INSTRUCTION": {
+        "missed": 53,
+        "covered": 9,
+        "total": 62,
+        "percent": 14.52
+      },
+      "LINE": {
+        "missed": 14,
+        "covered": 4,
+        "total": 18,
+        "percent": 22.22
+      },
+      "COMPLEXITY": {
+        "missed": 3,
+        "covered": 1,
+        "total": 4,
+        "percent": 25
+      },
+      "METHOD": {
+        "missed": 3,
+        "covered": 1,
+        "total": 4,
+        "percent": 25
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/GroupMatcher",
+      "INSTRUCTION": {
+        "missed": 5,
+        "covered": 321,
+        "total": 326,
+        "percent": 98.47
+      },
+      "BRANCH": {
+        "missed": 2,
+        "covered": 30,
+        "total": 32,
+        "percent": 93.75
+      },
+      "LINE": {
+        "missed": 1,
+        "covered": 73,
+        "total": 74,
+        "percent": 98.65
+      },
+      "COMPLEXITY": {
+        "missed": 2,
+        "covered": 25,
+        "total": 27,
+        "percent": 92.59
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 11,
+        "total": 11,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/GroupMatcher$Candidate",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 18,
+        "total": 18,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 5,
+        "total": 5,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/CompetenciaService",
+      "INSTRUCTION": {
+        "missed": 10,
+        "covered": 135,
+        "total": 145,
+        "percent": 93.1
+      },
+      "BRANCH": {
+        "missed": 6,
+        "covered": 24,
+        "total": 30,
+        "percent": 80
+      },
+      "LINE": {
+        "missed": 2,
+        "covered": 27,
+        "total": 29,
+        "percent": 93.1
+      },
+      "COMPLEXITY": {
+        "missed": 6,
+        "covered": 13,
+        "total": 19,
+        "percent": 68.42
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 4,
+        "total": 4,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/StatusService",
+      "INSTRUCTION": {
+        "missed": 6,
+        "covered": 3,
+        "total": 9,
+        "percent": 33.33
+      },
+      "LINE": {
+        "missed": 1,
+        "covered": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "COMPLEXITY": {
+        "missed": 1,
+        "covered": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "METHOD": {
+        "missed": 1,
+        "covered": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/AcademicHistoryService",
+      "INSTRUCTION": {
+        "missed": 17,
+        "covered": 102,
+        "total": 119,
+        "percent": 85.71
+      },
+      "BRANCH": {
+        "missed": 2,
+        "covered": 8,
+        "total": 10,
+        "percent": 80
+      },
+      "LINE": {
+        "missed": 3,
+        "covered": 32,
+        "total": 35,
+        "percent": 91.43
+      },
+      "COMPLEXITY": {
+        "missed": 4,
+        "covered": 6,
+        "total": 10,
+        "percent": 60
+      },
+      "METHOD": {
+        "missed": 2,
+        "covered": 3,
+        "total": 5,
+        "percent": 60
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/ColdStartService",
+      "INSTRUCTION": {
+        "missed": 36,
+        "covered": 132,
+        "total": 168,
+        "percent": 78.57
+      },
+      "BRANCH": {
+        "missed": 15,
+        "covered": 17,
+        "total": 32,
+        "percent": 53.13
+      },
+      "LINE": {
+        "missed": 4,
+        "covered": 25,
+        "total": 29,
+        "percent": 86.21
+      },
+      "COMPLEXITY": {
+        "missed": 16,
+        "covered": 4,
+        "total": 20,
+        "percent": 20
+      },
+      "METHOD": {
+        "missed": 2,
+        "covered": 2,
+        "total": 4,
+        "percent": 50
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/PasswordHash",
+      "INSTRUCTION": {
+        "missed": 11,
+        "covered": 90,
+        "total": 101,
+        "percent": 89.11
+      },
+      "BRANCH": {
+        "missed": 5,
+        "covered": 7,
+        "total": 12,
+        "percent": 58.33
+      },
+      "LINE": {
+        "missed": 2,
+        "covered": 17,
+        "total": 19,
+        "percent": 89.47
+      },
+      "COMPLEXITY": {
+        "missed": 5,
+        "covered": 5,
+        "total": 10,
+        "percent": 50
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 4,
+        "total": 4,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/GroupCsvExporter",
+      "INSTRUCTION": {
+        "missed": 2,
+        "covered": 90,
+        "total": 92,
+        "percent": 97.83
+      },
+      "BRANCH": {
+        "missed": 2,
+        "covered": 8,
+        "total": 10,
+        "percent": 80
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 16,
+        "total": 16,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 2,
+        "covered": 6,
+        "total": 8,
+        "percent": 75
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 3,
+        "total": 3,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/GroupExplanation",
+      "INSTRUCTION": {
+        "missed": 1,
+        "covered": 124,
+        "total": 125,
+        "percent": 99.2
+      },
+      "BRANCH": {
+        "missed": 3,
+        "covered": 7,
+        "total": 10,
+        "percent": 70
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 13,
+        "total": 13,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 3,
+        "covered": 8,
+        "total": 11,
+        "percent": 72.73
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 6,
+        "total": 6,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/PerfilCompetenciasService",
+      "INSTRUCTION": {
+        "missed": 12,
+        "covered": 307,
+        "total": 319,
+        "percent": 96.24
+      },
+      "BRANCH": {
+        "missed": 4,
+        "covered": 18,
+        "total": 22,
+        "percent": 81.82
+      },
+      "LINE": {
+        "missed": 2,
+        "covered": 76,
+        "total": 78,
+        "percent": 97.44
+      },
+      "COMPLEXITY": {
+        "missed": 5,
+        "covered": 13,
+        "total": 18,
+        "percent": 72.22
+      },
+      "METHOD": {
+        "missed": 1,
+        "covered": 6,
+        "total": 7,
+        "percent": 85.71
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/GroupExplanation$Indicator",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 12,
+        "total": 12,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/GroupGenerationService",
+      "INSTRUCTION": {
+        "missed": 20,
+        "covered": 352,
+        "total": 372,
+        "percent": 94.62
+      },
+      "BRANCH": {
+        "missed": 1,
+        "covered": 9,
+        "total": 10,
+        "percent": 90
+      },
+      "LINE": {
+        "missed": 3,
+        "covered": 91,
+        "total": 94,
+        "percent": 96.81
+      },
+      "COMPLEXITY": {
+        "missed": 4,
+        "covered": 19,
+        "total": 23,
+        "percent": 82.61
+      },
+      "METHOD": {
+        "missed": 3,
+        "covered": 15,
+        "total": 18,
+        "percent": 83.33
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/Controlo_Utilizador",
+      "INSTRUCTION": {
+        "missed": 59,
+        "covered": 204,
+        "total": 263,
+        "percent": 77.57
+      },
+      "BRANCH": {
+        "missed": 14,
+        "covered": 34,
+        "total": 48,
+        "percent": 70.83
+      },
+      "LINE": {
+        "missed": 12,
+        "covered": 37,
+        "total": 49,
+        "percent": 75.51
+      },
+      "COMPLEXITY": {
+        "missed": 18,
+        "covered": 16,
+        "total": 34,
+        "percent": 47.06
+      },
+      "METHOD": {
+        "missed": 4,
+        "covered": 6,
+        "total": 10,
+        "percent": 60
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/service/GroupingContextService",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 132,
+        "total": 132,
+        "percent": 100
+      },
+      "BRANCH": {
+        "missed": 0,
+        "covered": 16,
+        "total": 16,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 33,
+        "total": 33,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 6,
+        "total": 6,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/StudymatchBackendApplication",
+      "INSTRUCTION": {
+        "missed": 5,
+        "covered": 3,
+        "total": 8,
+        "percent": 37.5
+      },
+      "LINE": {
+        "missed": 2,
+        "covered": 1,
+        "total": 3,
+        "percent": 33.33
+      },
+      "COMPLEXITY": {
+        "missed": 1,
+        "covered": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "METHOD": {
+        "missed": 1,
+        "covered": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/GroupingContextDtos$ContextResponse",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 12,
+        "total": 12,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/StatusResponseDTO",
+      "INSTRUCTION": {
+        "missed": 26,
+        "covered": 0,
+        "total": 26,
+        "percent": 0
+      },
+      "LINE": {
+        "missed": 12,
+        "covered": 0,
+        "total": 12,
+        "percent": 0
+      },
+      "COMPLEXITY": {
+        "missed": 6,
+        "covered": 0,
+        "total": 6,
+        "percent": 0
+      },
+      "METHOD": {
+        "missed": 6,
+        "covered": 0,
+        "total": 6,
+        "percent": 0
+      },
+      "CLASS": {
+        "missed": 1,
+        "covered": 0,
+        "total": 1,
+        "percent": 0
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/EnrollmentRequestDTO",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 36,
+        "total": 36,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 15,
+        "total": 15,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 8,
+        "total": 8,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 8,
+        "total": 8,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/GroupGenerationDtos",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 18,
+        "total": 18,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/GroupGenerationDtos$StudentResponse",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 15,
+        "total": 15,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/GroupGenerationDtos$GenerationResponse",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 18,
+        "total": 18,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/GroupingContextDtos$CreateRequest",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 9,
+        "total": 9,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/CompetenciaPerfilResponse",
+      "INSTRUCTION": {
+        "missed": 6,
+        "covered": 21,
+        "total": 27,
+        "percent": 77.78
+      },
+      "LINE": {
+        "missed": 2,
+        "covered": 8,
+        "total": 10,
+        "percent": 80
+      },
+      "COMPLEXITY": {
+        "missed": 2,
+        "covered": 3,
+        "total": 5,
+        "percent": 60
+      },
+      "METHOD": {
+        "missed": 2,
+        "covered": 3,
+        "total": 5,
+        "percent": 60
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/CalculoCompetenciaRequest",
+      "INSTRUCTION": {
+        "missed": 17,
+        "covered": 0,
+        "total": 17,
+        "percent": 0
+      },
+      "LINE": {
+        "missed": 8,
+        "covered": 0,
+        "total": 8,
+        "percent": 0
+      },
+      "COMPLEXITY": {
+        "missed": 5,
+        "covered": 0,
+        "total": 5,
+        "percent": 0
+      },
+      "METHOD": {
+        "missed": 5,
+        "covered": 0,
+        "total": 5,
+        "percent": 0
+      },
+      "CLASS": {
+        "missed": 1,
+        "covered": 0,
+        "total": 1,
+        "percent": 0
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/ColdStartRequest",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 24,
+        "total": 24,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 7,
+        "total": 7,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 7,
+        "total": 7,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 7,
+        "total": 7,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/GroupGenerationDtos$GenerateRequest",
+      "INSTRUCTION": {
+        "missed": 6,
+        "covered": 0,
+        "total": 6,
+        "percent": 0
+      },
+      "LINE": {
+        "missed": 1,
+        "covered": 0,
+        "total": 1,
+        "percent": 0
+      },
+      "COMPLEXITY": {
+        "missed": 1,
+        "covered": 0,
+        "total": 1,
+        "percent": 0
+      },
+      "METHOD": {
+        "missed": 1,
+        "covered": 0,
+        "total": 1,
+        "percent": 0
+      },
+      "CLASS": {
+        "missed": 1,
+        "covered": 0,
+        "total": 1,
+        "percent": 0
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/dto/GroupingContextDtos",
+      "INSTRUCTION": {
+        "missed": 15,
+        "covered": 0,
+        "total": 15,
+        "percent": 0
+      },
+      "LINE": {
+        "missed": 6,
+        "covered": 0,
+        "total": 6,
+        "percent": 0
+      },
+      "COMPLEXITY": {
+        "missed": 3,
+        "covered": 0,
+        "total": 3,
+        "percent": 0
+      },
+      "METHOD": {
+        "missed": 3,
+        "covered": 0,
+        "total": 3,
+        "percent": 0
+      },
+      "CLASS": {
+        "missed": 1,
+        "covered": 0,
+        "total": 1,
+        "percent": 0
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/Utilizador",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 39,
+        "total": 39,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 13,
+        "total": 13,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 9,
+        "total": 9,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 9,
+        "total": 9,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/PerfilCompetencias",
+      "INSTRUCTION": {
+        "missed": 13,
+        "covered": 38,
+        "total": 51,
+        "percent": 74.51
+      },
+      "LINE": {
+        "missed": 5,
+        "covered": 13,
+        "total": 18,
+        "percent": 72.22
+      },
+      "COMPLEXITY": {
+        "missed": 4,
+        "covered": 5,
+        "total": 9,
+        "percent": 55.56
+      },
+      "METHOD": {
+        "missed": 4,
+        "covered": 5,
+        "total": 9,
+        "percent": 55.56
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/Competencia",
+      "INSTRUCTION": {
+        "missed": 8,
+        "covered": 21,
+        "total": 29,
+        "percent": 72.41
+      },
+      "LINE": {
+        "missed": 4,
+        "covered": 9,
+        "total": 13,
+        "percent": 69.23
+      },
+      "COMPLEXITY": {
+        "missed": 2,
+        "covered": 5,
+        "total": 7,
+        "percent": 71.43
+      },
+      "METHOD": {
+        "missed": 2,
+        "covered": 5,
+        "total": 7,
+        "percent": 71.43
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/CompetenciaPeso",
+      "INSTRUCTION": {
+        "missed": 19,
+        "covered": 37,
+        "total": 56,
+        "percent": 66.07
+      },
+      "BRANCH": {
+        "missed": 3,
+        "covered": 3,
+        "total": 6,
+        "percent": 50
+      },
+      "LINE": {
+        "missed": 7,
+        "covered": 12,
+        "total": 19,
+        "percent": 63.16
+      },
+      "COMPLEXITY": {
+        "missed": 7,
+        "covered": 5,
+        "total": 12,
+        "percent": 41.67
+      },
+      "METHOD": {
+        "missed": 4,
+        "covered": 5,
+        "total": 9,
+        "percent": 55.56
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/CourseUnit",
+      "INSTRUCTION": {
+        "missed": 39,
+        "covered": 24,
+        "total": 63,
+        "percent": 38.1
+      },
+      "LINE": {
+        "missed": 11,
+        "covered": 9,
+        "total": 20,
+        "percent": 45
+      },
+      "COMPLEXITY": {
+        "missed": 11,
+        "covered": 3,
+        "total": 14,
+        "percent": 21.43
+      },
+      "METHOD": {
+        "missed": 11,
+        "covered": 3,
+        "total": 14,
+        "percent": 21.43
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/GroupingContext",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 33,
+        "total": 33,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 9,
+        "total": 9,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 5,
+        "total": 5,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 5,
+        "total": 5,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/SystemStatus",
+      "INSTRUCTION": {
+        "missed": 24,
+        "covered": 3,
+        "total": 27,
+        "percent": 11.11
+      },
+      "LINE": {
+        "missed": 9,
+        "covered": 1,
+        "total": 10,
+        "percent": 10
+      },
+      "COMPLEXITY": {
+        "missed": 5,
+        "covered": 1,
+        "total": 6,
+        "percent": 16.67
+      },
+      "METHOD": {
+        "missed": 5,
+        "covered": 1,
+        "total": 6,
+        "percent": 16.67
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/NivelCompetencia",
+      "INSTRUCTION": {
+        "missed": 18,
+        "covered": 31,
+        "total": 49,
+        "percent": 63.27
+      },
+      "LINE": {
+        "missed": 8,
+        "covered": 13,
+        "total": 21,
+        "percent": 61.9
+      },
+      "COMPLEXITY": {
+        "missed": 5,
+        "covered": 6,
+        "total": 11,
+        "percent": 54.55
+      },
+      "METHOD": {
+        "missed": 5,
+        "covered": 6,
+        "total": 11,
+        "percent": 54.55
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/Enrollment",
+      "INSTRUCTION": {
+        "missed": 15,
+        "covered": 55,
+        "total": 70,
+        "percent": 78.57
+      },
+      "BRANCH": {
+        "missed": 3,
+        "covered": 3,
+        "total": 6,
+        "percent": 50
+      },
+      "LINE": {
+        "missed": 4,
+        "covered": 16,
+        "total": 20,
+        "percent": 80
+      },
+      "COMPLEXITY": {
+        "missed": 6,
+        "covered": 9,
+        "total": 15,
+        "percent": 60
+      },
+      "METHOD": {
+        "missed": 3,
+        "covered": 9,
+        "total": 12,
+        "percent": 75
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/GroupAssignment",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 48,
+        "total": 48,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 16,
+        "total": 16,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 8,
+        "total": 8,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 8,
+        "total": 8,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/GroupGeneration",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 21,
+        "total": 21,
+        "percent": 100
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 8,
+        "total": 8,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 0,
+        "covered": 5,
+        "total": 5,
+        "percent": 100
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 5,
+        "total": 5,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/ColdStartProfile",
+      "INSTRUCTION": {
+        "missed": 3,
+        "covered": 35,
+        "total": 38,
+        "percent": 92.11
+      },
+      "LINE": {
+        "missed": 1,
+        "covered": 10,
+        "total": 11,
+        "percent": 90.91
+      },
+      "COMPLEXITY": {
+        "missed": 1,
+        "covered": 4,
+        "total": 5,
+        "percent": 80
+      },
+      "METHOD": {
+        "missed": 1,
+        "covered": 4,
+        "total": 5,
+        "percent": 80
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/model/Estudante",
+      "INSTRUCTION": {
+        "missed": 17,
+        "covered": 38,
+        "total": 55,
+        "percent": 69.09
+      },
+      "LINE": {
+        "missed": 6,
+        "covered": 10,
+        "total": 16,
+        "percent": 62.5
+      },
+      "COMPLEXITY": {
+        "missed": 3,
+        "covered": 6,
+        "total": 9,
+        "percent": 66.67
+      },
+      "METHOD": {
+        "missed": 3,
+        "covered": 6,
+        "total": 9,
+        "percent": 66.67
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/config/CorsConfig",
+      "INSTRUCTION": {
+        "missed": 57,
+        "covered": 0,
+        "total": 57,
+        "percent": 0
+      },
+      "LINE": {
+        "missed": 8,
+        "covered": 0,
+        "total": 8,
+        "percent": 0
+      },
+      "COMPLEXITY": {
+        "missed": 2,
+        "covered": 0,
+        "total": 2,
+        "percent": 0
+      },
+      "METHOD": {
+        "missed": 2,
+        "covered": 0,
+        "total": 2,
+        "percent": 0
+      },
+      "CLASS": {
+        "missed": 1,
+        "covered": 0,
+        "total": 1,
+        "percent": 0
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/config/CompetenciaCatalogoConfig",
+      "INSTRUCTION": {
+        "missed": 0,
+        "covered": 36,
+        "total": 36,
+        "percent": 100
+      },
+      "BRANCH": {
+        "missed": 1,
+        "covered": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "LINE": {
+        "missed": 0,
+        "covered": 7,
+        "total": 7,
+        "percent": 100
+      },
+      "COMPLEXITY": {
+        "missed": 1,
+        "covered": 3,
+        "total": 4,
+        "percent": 75
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 3,
+        "total": 3,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    },
+    {
+      "name": "pt/upt/studymatch/studymatchbackend/config/GroupingAuthorizationFilter",
+      "INSTRUCTION": {
+        "missed": 5,
+        "covered": 118,
+        "total": 123,
+        "percent": 95.93
+      },
+      "BRANCH": {
+        "missed": 4,
+        "covered": 16,
+        "total": 20,
+        "percent": 80
+      },
+      "LINE": {
+        "missed": 2,
+        "covered": 26,
+        "total": 28,
+        "percent": 92.86
+      },
+      "COMPLEXITY": {
+        "missed": 4,
+        "covered": 9,
+        "total": 13,
+        "percent": 69.23
+      },
+      "METHOD": {
+        "missed": 0,
+        "covered": 3,
+        "total": 3,
+        "percent": 100
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1,
+        "total": 1,
+        "percent": 100
+      }
+    }
+  ]
+}
