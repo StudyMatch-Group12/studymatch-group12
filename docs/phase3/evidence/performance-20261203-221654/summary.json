@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "samples": 247,
+    "users": 1,
+    "rampSeconds": 1,
+    "scheduledSeconds": 30,
+    "thinkTimeMs": 100,
+    "meanMs": 8.842,
+    "medianMs": 8,
+    "p95Ms": 17,
+    "throughputPerSecond": 8.306,
+    "errors": 0,
+    "errorPercent": 0,
+    "observationSeconds": 29.737
+  },
+  "concurrent": {
+    "samples": 4853,
+    "users": 20,
+    "rampSeconds": 5,
+    "scheduledSeconds": 30,
+    "thinkTimeMs": 100,
+    "meanMs": 8.067,
+    "medianMs": 6,
+    "p95Ms": 16,
+    "throughputPerSecond": 163.511,
+    "errors": 0,
+    "errorPercent": 0,
+    "observationSeconds": 29.68
+  }
+}
