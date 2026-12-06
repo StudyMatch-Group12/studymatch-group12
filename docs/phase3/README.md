@@ -9,6 +9,7 @@ Os trabalhos de cobertura, desempenho (#83), segurança (#84) e manutenção (#8
 - [13 — ZAP e testes manuais](13-security.md)
 - [14 — SonarQube e manutenção](14-maintainability.md)
 - [15 — Build e release](15-release.md)
+- [16 — Dados iniciais de UCs e pesos](16-dados-iniciais.md)
 
 Cada relatório identifica o âmbito, comandos, resultados e limitações das respetivas medições. Os testes com H2 e dados sintéticos não demonstram comportamento MySQL em produção.
 

@@ -1,0 +1,20 @@
+code	name	ano	sem	ects	competencia	peso
+EI-FP	Fundamentos de Programação	1	1	6	Programação	90
+EI-MD	Matemática Discreta	1	1	6	Programação	30
+EI-POO	Programação Orientada a Objetos	1	2	6	Programação	90
+EI-POO	Programação Orientada a Objetos	1	2	6	Trabalho em equipa	30
+EI-AED	Algoritmos e Estruturas de Dados	2	1	6	Programação	100
+EI-BD	Bases de Dados	2	1	6	Programação	60
+EI-ES	Engenharia de Software	2	2	6	Comunicação	50
+EI-ES	Engenharia de Software	2	2	6	Programação	60
+EI-ES	Engenharia de Software	2	2	6	Trabalho em equipa	80
+EI-RC	Redes de Computadores	2	2	6	Programação	40
+EI-RC	Redes de Computadores	2	2	6	Trabalho em equipa	30
+EI-IPM	Interação Pessoa-Máquina	3	1	6	Comunicação	70
+EI-IPM	Interação Pessoa-Máquina	3	1	6	Trabalho em equipa	40
+EI-QS	Qualidade de Software	3	1	6	Programação	50
+EI-QS	Qualidade de Software	3	1	6	Trabalho em equipa	40
+EI-IA	Inteligência Artificial	3	2	6	Programação	70
+EI-PEI	Projeto de Engenharia Informática	3	2	12	Comunicação	80
+EI-PEI	Projeto de Engenharia Informática	3	2	12	Programação	70
+EI-PEI	Projeto de Engenharia Informática	3	2	12	Trabalho em equipa	100
