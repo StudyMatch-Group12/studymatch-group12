@@ -77,18 +77,23 @@ export default function GroupingContexts({ onSelectContext }) {
     };
 
     return (
-        <main className="students-page">
+        <main className="students-page grouping-page">
+            <p className="eyebrow">TRABALHAR EM EQUIPA</p>
             <h2>Contextos de agrupamento</h2>
+            <p className="page-description">Seleciona os participantes de uma atividade e forma a tua equipa.</p>
             <GroupingCredentials />
             {loading && <p>A carregar…</p>}
             {(loadError || error) && <p role="alert">{loadError || error}</p>}
 
             {!loading && !loadError && (
                 <>
-                    <form onSubmit={submit}>
+                    <div className="context-layout">
+                    <form onSubmit={submit} className="surface context-form">
+                        <h3>Novo contexto</h3>
                         <label htmlFor="context-name">Atividade</label>
                         <input
                             id="context-name"
+                            placeholder="Ex.: Projeto de Engenharia de Software"
                             disabled={saving}
                             value={name}
                             onChange={event =>
@@ -96,12 +101,14 @@ export default function GroupingContexts({ onSelectContext }) {
                             }
                         />
 
-                        <fieldset disabled={saving}>
-                            <legend>Estudantes participantes</legend>
+                        <fieldset disabled={saving} className="participant-picker">
+                            <legend>Estudantes participantes <span className="count-badge">{selected.length} selecionados</span></legend>
+                            <div className="participant-list">
+                            {students.length === 0 && <p className="empty-state">Regista estudantes para os selecionar aqui.</p>}
                             {students.map(student => (
                                 <label
                                     key={student.id}
-                                    style={{ display: 'block' }}
+                                    className={selected.includes(student.id) ? 'participant-option is-selected' : 'participant-option'}
                                 >
                                     <input
                                         type="checkbox"
@@ -116,23 +123,26 @@ export default function GroupingContexts({ onSelectContext }) {
                                     {student.numeroEstudante})
                                 </label>
                             ))}
+                            </div>
                         </fieldset>
 
-                        <button type="submit" disabled={saving}>
+                        <button type="submit" disabled={saving} className="primary-button">
                             {saving
                                 ? 'A guardar…'
                                 : 'Criar contexto'}
                         </button>
                     </form>
 
+                    <section className="surface context-history">
                     <h3>Contextos existentes</h3>
                     {contexts.length === 0 && (
-                        <p>Ainda não existem contextos.</p>
+                        <p className="empty-state">Ainda não existem contextos.</p>
                     )}
                     {contexts.map(context => (
                         <button
                             key={context.id}
                             type="button"
+                            className="context-option"
                             onClick={() =>
                                 onSelectContext(context.id)
                             }
@@ -142,6 +152,8 @@ export default function GroupingContexts({ onSelectContext }) {
                             } estudantes
                         </button>
                     ))}
+                    </section>
+                    </div>
                 </>
             )}
         </main>

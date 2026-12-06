@@ -22,10 +22,10 @@ function GroupMember({ member, onSelectStudent }) {
 
     const strongest = competencies?.slice().sort((a, b) => b.nivel - a.nivel).slice(0, 2);
     return (
-        <li>
-            <button type="button" onClick={() => onSelectStudent(member.id)}>
+        <li className="group-member">
+            <button className="member-name" type="button" onClick={() => onSelectStudent(member.id)}>
                 {member.name} ({member.studentNumber})
-            </button> — {member.course || 'Curso não indicado'}
+            </button><span className="member-course">{member.course || 'Curso não indicado'}</span>
             {strongest?.length > 0 && <span> · Competências: {strongest.map(item => `${item.nome} (${item.nivel}/5)`).join(', ')}</span>}
             {competencies?.length === 0 && <span> · Sem competências registadas</span>}
         </li>
@@ -106,19 +106,20 @@ export default function GroupResults({ contextId, onSelectStudent }) {
     const [competencyNames, setCompetencyNames] = useState({});
 
     return (
-        <section aria-label="Resultados dos grupos">
+        <section className="students-page group-results" aria-label="Resultados dos grupos">
+            <p className="eyebrow">RESULTADOS E HISTÓRICO</p>
             <h2>Grupos gerados</h2>
             {loading && <p>A carregar gerações...</p>}
             {error && <p role="alert">{error}</p>}
             {!loading && (
                 <>
-                    <button type="button" disabled={busy} onClick={createGeneration}>
+                    <button className="primary-button" type="button" disabled={busy} onClick={createGeneration}>
                         {busy ? 'A processar…' : 'Gerar grupos'}
                     </button>
-                    {generations.length === 0 ? <p>Ainda não existem gerações para este contexto.</p> : (
+                    {generations.length === 0 ? <p className="empty-state">Ainda não existem gerações para este contexto.</p> : (
                         <>
                             <h3>Gerações anteriores</h3>
-                            <ul>{generations.map(generation => (
+                            <ul className="generation-list">{generations.map(generation => (
                                 <li key={generation.id}>
                                     <button type="button" disabled={busy}
                                         aria-pressed={selected?.id === generation.id}
@@ -130,15 +131,15 @@ export default function GroupResults({ contextId, onSelectStudent }) {
                         </>
                     )}
                     {selected && (
-                        <div key={selected.id}>
+                        <div key={selected.id} className="generation-detail">
                             <h3>{selected.contextName} — geração #{selected.id}</h3>
                             <ExportGenerationButton generationId={selected.id} disabled={busy} />
                             {selected.groups.length === 0 ? <p>Esta geração não contém grupos.</p> :
                                 selected.groups.map(group => (
-                                    <section key={group.number}>
+                                    <section className="surface group-card" key={group.number}>
                                         <h4>Grupo {group.number}</h4>
                                         {group.meanScore != null && (
-                                            <p>
+                                            <p className="group-metrics">
                                                 Média: {group.meanScore.toFixed(2)}/5;
                                                 diferença entre pontuações: {group.scoreSpread.toFixed(2)}.
                                                 Competências complementares:{' '}
@@ -147,7 +148,7 @@ export default function GroupResults({ contextId, onSelectStudent }) {
                                                     .join(', ') || 'nenhuma'}.
                                             </p>
                                         )}
-                                        <ul>{group.members.map(member => (
+                                        <ul className="group-members">{group.members.map(member => (
                                             <GroupMember key={member.id} member={member} onSelectStudent={onSelectStudent} />
                                         ))}</ul>
                                     </section>

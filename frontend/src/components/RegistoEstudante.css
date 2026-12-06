@@ -1,16 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
 .studymatch-container {
     display: flex;
-    min-height: 100vh;
-    width: 100%;
+    min-height: 660px;
+    width: min(1120px, calc(100% - 48px));
+    margin: 36px auto;
+    border: 1px solid #e0e6f0;
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: left;
     background-color: #ffffff;
 }
 
@@ -128,7 +124,7 @@
 
 .right-panel {
     flex: 1;
-    padding: 40px 80px;
+    padding: 40px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -194,7 +190,7 @@
 .toast-close {
     background: none;
     border: none;
-    color: #94a3b8;
+    color: #66758a;
     cursor: pointer;
     font-size: 14px;
 }
@@ -263,7 +259,7 @@
 .field-icon {
     position: absolute;
     left: 14px;
-    color: #94a3b8;
+    color: #66758a;
     pointer-events: none;
 }
 
@@ -276,7 +272,7 @@
     background-color: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
-    outline: none;
+    outline-offset: 2px;
     transition: all 0.2s ease;
 }
 
@@ -288,7 +284,7 @@
 .dropdown-arrow {
     position: absolute;
     right: 14px;
-    color: #94a3b8;
+    color: #66758a;
     pointer-events: none;
 }
 
@@ -303,7 +299,7 @@
     right: 12px;
     background: none;
     border: none;
-    color: #94a3b8;
+    color: #66758a;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -315,7 +311,7 @@
 
 .helper-text {
     font-size: 11px;
-    color: #94a3b8;
+    color: #66758a;
     margin-top: 2px;
 }
 
@@ -379,7 +375,7 @@
     justify-content: center;
     gap: 6px;
     font-size: 12px;
-    color: #94a3b8;
+    color: #66758a;
 }
 
 @media (max-width: 900px) {
@@ -393,4 +389,20 @@
     .right-panel {
         padding: 32px 20px;
     }
+}
+.studymatch-container h1, .studymatch-container h2, .studymatch-container p { margin-top: 0; }
+.studymatch-container .left-content { margin: 40px 0; }
+.studymatch-container .main-headline { font-size: clamp(28px, 3vw, 38px); }
+.input-field-wrapper input[name="password"] { padding-right: 48px; }
+.toggle-password-btn { padding: 6px; border-radius: 4px; }
+.toast-notification { position: static; width: 100%; max-width: 440px; margin-bottom: 24px; }
+.toast-left { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+    .studymatch-container { min-height: auto; }
+    .left-footer { margin-top: 12px; }
+}
+@media (max-width: 520px) {
+    .studymatch-container { width: calc(100% - 32px); margin: 24px auto; }
+    .left-panel, .right-panel { padding: 24px 20px; }
+    .pills-container { gap: 8px; }
 }
