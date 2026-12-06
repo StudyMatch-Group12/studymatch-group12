@@ -3,9 +3,26 @@ Adaptive Student Group Formation
 
 ## Build and run
 
-Requirements: Java 21+, Node.js and MySQL. Configure `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` for the backend, then run `./mvnw spring-boot:run` (Windows: `.\mvnw.cmd spring-boot:run`). In `frontend`, run `npm ci` and `npm start`. The React development server uses the backend API at `/api`.
+Requirements: JDK 21, Node.js 24 and npm 10.9.4, and MySQL. Maven is supplied by the wrapper. Tests use isolated H2 databases and do not require MySQL.
+
+For a fresh local MySQL database, copy `.env.example` to `.env`, choose `DB_PASSWORD` and `MYSQL_ROOT_PASSWORD`, then run `docker compose up -d --wait`. Docker is optional: an existing MySQL installation can also provide `studymatch_db`. The container binds only to localhost; if port 3306 is already occupied, use your existing database or change the published port and `DB_URL`. Do not commit `.env`.
+
+Compose reads `.env`; Spring Boot reads process environment variables. Set `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` in the backend shell (PowerShell example):
+
+```powershell
+$env:DB_URL='jdbc:mysql://localhost:3306/studymatch_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true'
+$env:DB_USERNAME='studymatch'
+$env:DB_PASSWORD='<the password chosen in .env>'
+.\mvnw.cmd spring-boot:run
+```
+
+In a second terminal, run `cd frontend`, `npm ci` and `npm start`. Open `http://localhost:3000`. The development proxy forwards `/api` to `http://localhost:8080`. For the complete grouping workflow configure the administrator below. Stop the local database with `docker compose stop`; its named volume preserves data.
 
 Run backend tests with `./mvnw test` and frontend tests with `cd frontend && npm test -- --watch=false`. Build the frontend with `npm run build` from `frontend`.
+
+The release verification command is `./mvnw clean test package` (Windows: `.\mvnw.cmd clean test package`). On Windows, `./scripts/quality/build.ps1` also installs, tests and builds the frontend. Outputs are `target/studymatch-backend-0.0.1-SNAPSHOT.jar`, `target/site/jacoco/index.html` and `frontend/build/`. Run the packaged backend with `java -jar target/studymatch-backend-0.0.1-SNAPSHOT.jar`. The frontend build is a separate static application; its production host must forward `/api` to the backend and provide HTTPS.
+
+See the [phase 3 evidence index](docs/phase3/README.md), [release instructions](docs/phase3/15-release.md) and [CHANGELOG](CHANGELOG.md). Release v1.0.0 is pending review and integration.
 
 The [cold-start design](docs/cold-start.md) explains the provisional profile, onboarding flow and transition to academic results.
 
