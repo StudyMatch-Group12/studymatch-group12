@@ -12,6 +12,7 @@ Estado verificado em 2026-12-06 no commit integrado `c8f1eae`: os trabalhos #82�
 - [15 — Build e release](15-release.md)
 - [16 — Dados iniciais de UCs e pesos](16-dados-iniciais.md)
 - [17 — Integração final e reprodução da coleção Postman](17-integracao-final.md)
+- [18 — Triagem dos alertas de dependências](18-triagem-dependencias.md)
 
 Cada relatório identifica o âmbito, comandos, resultados e limitações das respetivas medições. Os testes com H2 e dados sintéticos não demonstram comportamento MySQL em produção.
 
