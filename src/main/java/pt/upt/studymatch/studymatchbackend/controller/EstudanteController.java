@@ -14,7 +14,6 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/estudantes")
-@CrossOrigin(origins = "http://localhost:3000")
 public class EstudanteController {
 
     private final Controlo_Utilizador controloUtilizador;
