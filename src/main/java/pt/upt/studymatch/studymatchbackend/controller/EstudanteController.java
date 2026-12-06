@@ -32,7 +32,7 @@ public class EstudanteController {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         } catch (Exception e) {
             // Retorna um erro genérico 500 para outras falhas
-            return new ResponseEntity<>("Erro interno no servidor: " + e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>("Erro interno no servidor.", HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
     // GET /api/estudantes?search=ana&course=Gestão&sortBy=name&direction=asc
