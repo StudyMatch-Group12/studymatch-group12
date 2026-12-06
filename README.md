@@ -22,7 +22,7 @@ Run backend tests with `./mvnw test` and frontend tests with `cd frontend && npm
 
 The release verification command is `./mvnw clean test package` (Windows: `.\mvnw.cmd clean test package`). On Windows, `./scripts/quality/build.ps1` also installs, tests and builds the frontend. Outputs are `target/studymatch-backend-0.0.1-SNAPSHOT.jar`, `target/site/jacoco/index.html` and `frontend/build/`. Run the packaged backend with `java -jar target/studymatch-backend-0.0.1-SNAPSHOT.jar`. The frontend build is a separate static application; its production host must forward `/api` to the backend and provide HTTPS.
 
-See the [phase 3 evidence index](docs/phase3/README.md), [release instructions](docs/phase3/15-release.md) and [CHANGELOG](CHANGELOG.md). Release v1.0.0 is pending review and integration.
+See the [phase 3 evidence index](docs/phase3/README.md), [quality summary](docs/phase3/00-quality-summary.md), [release instructions](docs/phase3/15-release.md) and [CHANGELOG](CHANGELOG.md). Issues #92–#94 are integrated and the build CI passed on `c8f1eae`. Final versioning, tag, release publication and MySQL 8.4/Compose validation remain tracked in [issue #96](https://github.com/StudyMatch-Group12/studymatch-group12/issues/96).
 
 The [cold-start design](docs/cold-start.md) explains the provisional profile, onboarding flow and transition to academic results.
 
