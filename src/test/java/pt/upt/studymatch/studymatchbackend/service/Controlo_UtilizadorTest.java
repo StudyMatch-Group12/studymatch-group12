@@ -8,6 +8,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Sort;
+import pt.upt.studymatch.studymatchbackend.dto.RegistoEstudanteRequest;
 import pt.upt.studymatch.studymatchbackend.model.Estudante;
 import pt.upt.studymatch.studymatchbackend.repository.EstudanteRepository;
 
@@ -35,18 +36,20 @@ public class Controlo_UtilizadorTest {
 
     @Test
     public void testRegistarEstudanteComDadosValidos() {
-        Estudante novoEstudante = new Estudante("João Silva", "joao@upt.pt", "senha123", "3000123", "Engenharia Informática");
+        var request = new RegistoEstudanteRequest("João Silva", "joao@upt.pt", "senha123", "3000123", "Engenharia Informática");
 
         when(estudanteRepository.findByNumeroEstudante("3000123")).thenReturn(Optional.empty());
         when(estudanteRepository.findByEmail("joao@upt.pt")).thenReturn(Optional.empty());
         when(estudanteRepository.save(any(Estudante.class))).thenAnswer(invocation -> {
             Estudante estudante = invocation.getArgument(0);
+            assertNull(estudante.getId());
+            assertTrue(estudante.getEnrollments().isEmpty());
             assertNotEquals("senha123", estudante.getPassword());
             assertTrue(PasswordHash.matches("senha123", estudante.getPassword()));
             return estudante;
         });
 
-        Estudante guardado = controloUtilizador.registarEstudante(novoEstudante);
+        Estudante guardado = controloUtilizador.registarEstudante(request);
 
         assertNotNull(guardado);
 
@@ -55,9 +58,9 @@ public class Controlo_UtilizadorTest {
 
     @Test
     public void testRegistarEstudanteComEmailInvalido() {
-        Estudante estudanteInvalido = new Estudante("Ana Costa", "anacosta_upt.pt", "senha123", "3000124", "Gestão");
+        var request = new RegistoEstudanteRequest("Ana Costa", "anacosta_upt.pt", "senha123", "3000124", "Gestão");
         try {
-            controloUtilizador.registarEstudante(estudanteInvalido);
+            controloUtilizador.registarEstudante(request);
             fail();
         } catch (IllegalArgumentException e) {
             assertEquals("O e-mail introduzido é inválido.", e.getMessage());
@@ -67,10 +70,10 @@ public class Controlo_UtilizadorTest {
     @Test
     public void testRegistarEstudanteComNumeroDuplicado() {
         Estudante estudanteExistente = new Estudante("Carlos", "carlos@upt.pt", "senha", "3000125", "Direito");
-        Estudante novoEstudante = new Estudante("Novo Carlos", "novo@upt.pt", "senha", "3000125", "Direito");
+        var request = new RegistoEstudanteRequest("Novo Carlos", "novo@upt.pt", "senha", "3000125", "Direito");
         when(estudanteRepository.findByNumeroEstudante("3000125")).thenReturn(Optional.of(estudanteExistente));
         try {
-            controloUtilizador.registarEstudante(novoEstudante);
+            controloUtilizador.registarEstudante(request);
             fail();
         } catch (IllegalArgumentException e) {
             assertTrue(e.getMessage().contains("Já existe um estudante registado com o número"));

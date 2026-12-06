@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import pt.upt.studymatch.studymatchbackend.dto.RegistoEstudanteRequest;
 import pt.upt.studymatch.studymatchbackend.model.Estudante;
 import pt.upt.studymatch.studymatchbackend.service.Controlo_Utilizador;
 
@@ -23,9 +24,9 @@ public class EstudanteController {
         this.controloUtilizador = controloUtilizador;
     }
     @PostMapping
-    public ResponseEntity<?> registarEstudante(@RequestBody Estudante estudante) {
+    public ResponseEntity<?> registarEstudante(@RequestBody RegistoEstudanteRequest request) {
         try {
-            Estudante novoEstudante = controloUtilizador.registarEstudante(estudante);
+            Estudante novoEstudante = controloUtilizador.registarEstudante(request);
             return new ResponseEntity<>(novoEstudante, HttpStatus.CREATED); // Retorna 201 Created
         } catch (IllegalArgumentException e) {
             // Se o serviço lançar erro, retorna 400 Bad Request
