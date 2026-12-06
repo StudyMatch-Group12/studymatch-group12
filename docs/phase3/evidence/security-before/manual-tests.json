@@ -1,0 +1,48 @@
+[
+  {
+    "test": "Public generation read",
+    "method": "GET",
+    "path": "/api/group-generations/1",
+    "expected": 200,
+    "observed": 200,
+    "passed": true
+  },
+  {
+    "test": "Anonymous context creation",
+    "method": "POST",
+    "path": "/api/grouping-contexts",
+    "expected": 401,
+    "observed": 401,
+    "passed": true
+  },
+  {
+    "test": "Anonymous generation",
+    "method": "POST",
+    "path": "/api/grouping-contexts/1/generations",
+    "expected": 401,
+    "observed": 401,
+    "passed": true
+  },
+  {
+    "test": "Matrix parameter bypass",
+    "method": "POST",
+    "path": "/api/grouping-contexts;probe=1",
+    "expected": 401,
+    "observed": 401,
+    "passed": true
+  },
+  {
+    "test": "Invalid sort injection",
+    "method": "GET",
+    "path": "/api/estudantes?sortBy=nome%3BDROP%20TABLE%20estudante",
+    "expected": 400,
+    "observed": 400,
+    "passed": true
+  },
+  {
+    "test": "No password or hash in student response",
+    "expected": "absent",
+    "observed": false,
+    "passed": true
+  }
+]
