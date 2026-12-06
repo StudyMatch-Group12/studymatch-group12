@@ -14,12 +14,36 @@ jobs:
         java: ['21']
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
           cache: maven
       - run: chmod +x mvnw && ./mvnw --batch-mode clean test package
+      - name: Analisar cobertura no SonarQube Cloud
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "::error::Configura o secret SONAR_TOKEN no repositório."
+            exit 1
+          fi
+          if [ -z "$SONAR_ORGANIZATION" ]; then
+            echo "::error::Configura a variável SONAR_ORGANIZATION no repositório."
+            exit 1
+          fi
+          test -s target/site/jacoco/jacoco.xml
+          ./mvnw --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar \
+            -Dsonar.host.url=https://sonarcloud.io \
+            "-Dsonar.organization=$SONAR_ORGANIZATION" \
+            -Dsonar.projectKey=StudyMatch-Group12_studymatch-group12 \
+            -Dsonar.sources=src/main/java \
+            -Dsonar.tests=src/test/java \
+            -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
