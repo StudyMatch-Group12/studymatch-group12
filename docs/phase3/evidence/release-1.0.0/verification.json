@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-06",
+  "version": "1.0.0",
+  "candidate": true,
+  "baseCommit": "48ef0946c19aec2f0a94cb1a02722a915ef52a7a",
+  "branch": "feature/96-final-release",
+  "publicationStatus": "Not published: user requested staging only; regenerate final artefacts from reviewed, integrated commit.",
+  "environment": {
+    "java": "Temurin 25.0.4.1+1",
+    "compilerRelease": "21",
+    "maven": "3.9.16 (wrapper)",
+    "node": "24.22.3",
+    "npm": "10.9.4",
+    "springBoot": "4.1.3",
+    "mysql": "8.4.13",
+    "mysqlUpdate": "8.4.13.1",
+    "mysqlDistributionUrl": "https://dev.mysql.com/get/Downloads/MySQL-8.4/mysql-8.4.13.1-winx64.zip",
+    "mysqlDistributionSha256": "b96b13299bd0e74deaf543ae77d7aea5dac57bfae24ae30902d8899912a43382",
+    "oraclePublishedMd5Verified": true
+  },
+  "backend": {
+    "command": "mvnw.cmd --batch-mode clean test package",
+    "exitCode": 0,
+    "tests": 116,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "jacocoCheck": "PASS",
+    "coverage": {
+      "BRANCH": {
+        "covered": 212,
+        "missed": 52,
+        "percent": 80.3
+      },
+      "LINE": {
+        "covered": 767,
+        "missed": 137,
+        "percent": 84.85
+      }
+    },
+    "testFixtureAndH2AbsentFromJar": true
+  },
+  "frontend": {
+    "install": "npm 10.9.4 ci",
+    "installExitCode": 0,
+    "tests": 29,
+    "suites": 8,
+    "failures": 0,
+    "build": "CI=true npm run build",
+    "buildExitCode": 0,
+    "zipValidated": true
+  },
+  "mysql": {
+    "newDatabaseVerifiedEmptyBeforeStart": true,
+    "database": "studymatch_release96",
+    "isolatedLoopbackOnly": true,
+    "academicWorkflowChecks": 25,
+    "postmanRequests": 12,
+    "postmanAssertions": 14,
+    "failures": 0,
+    "catalogStableAfterBackendRestart": true,
+    "generationAndCsvPersistedAfterBackendRestart": true,
+    "frontendProductionSmokeChecks": 7,
+    "dockerComposeExecuted": false
+  },
+  "ciReference": {
+    "commit": "48ef0946c19aec2f0a94cb1a02722a915ef52a7a",
+    "run": "https://github.com/StudyMatch-Group12/studymatch-group12/actions/runs/47693432078",
+    "backendJobId": 146222470454,
+    "frontendJobId": 146222472440,
+    "conclusion": "success",
+    "sonarCloudAnalysis": "success",
+    "jacocoReportsImported": 1,
+    "releaseBranchCi": "Pending commit/push; no claim of CI for uncommitted candidate."
+  },
+  "candidateArtefacts": [
+    {
+      "name": "release-manifest.json",
+      "bytes": 258,
+      "sha256": "9f92b73f03fcd85a7412bfb2cdba9fc1185cda2f47e740e00e7632f30513baf2"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 282,
+      "sha256": "b6853aa3c09d6cf293b1af70d750e1a0b8b5850b2e67e067858f600c3ac69f07"
+    },
+    {
+      "name": "studymatch-backend-1.0.0.jar",
+      "bytes": 52780195,
+      "sha256": "38c9d25f66bf48391d76815e489c0a8717f612f95ed46e0b1903fb53fe5d02e3"
+    },
+    {
+      "name": "studymatch-frontend-1.0.0.zip",
+      "bytes": 954919,
+      "sha256": "cfbec0155c7abbd8ad2b1309c0af43daa0985f9d6c114799a4c450383a2a08ca"
+    }
+  ],
+  "limitations": [
+    "Docker Compose was not executed: Docker unavailable. MySQL was validated using the official Windows ZIP distribution.",
+    "Existing local duplicate CORS settings in .env.example and application.properties were preserved outside staging.",
+    "Candidate builds precede the final reviewed commit; tag/release publication and final artifact regeneration remain manual after integration."
+  ]
+}
