@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-06",
+  "baselineCommit": "755e4f21bda6ebe741a28cbe28371c11303fbfcc",
+  "backend": {
+    "command": "mvnw.cmd --batch-mode clean test package",
+    "exitCode": 0,
+    "tests": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "jacocoCheck": "PASS",
+    "jar": "target/studymatch-backend-0.0.1-SNAPSHOT.jar",
+    "jarSha256": "01da2ea5ed4b8643102b66c2363c056f0492037ef54b4d09566a965093cba1c1",
+    "testOnlyCodeAbsentFromJar": true
+  },
+  "frontend": {
+    "install": "npx --yes --package npm@10.9.4 npm ci",
+    "installExitCode": 0,
+    "testsCommand": "npm test -- --watchAll=false --runInBand --coverage",
+    "testExitCode": 0,
+    "suites": 8,
+    "tests": 29,
+    "failures": 0,
+    "buildCommand": "npm run build",
+    "buildExitCode": 0,
+    "ciMode": true
+  },
+  "configuration": {
+    "yamlParsing": "PASS: compose.yaml and .github/workflows/quality.yml",
+    "powershellParsing": "PASS: scripts/quality/build.ps1",
+    "mysqlImageDigestResolved": true
+  },
+  "limitations": [
+    "Docker unavailable: Compose and clean MySQL startup not executed",
+    "GitHub CI awaits push and integration",
+    "Tag, release and final version update await review and integration",
+    "Existing npm dependencies emit deprecation warnings"
+  ]
+}

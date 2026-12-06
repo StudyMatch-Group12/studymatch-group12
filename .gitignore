@@ -32,3 +32,12 @@ build/
 ### VS Code ###
 .vscode/
 
+
+# Local configuration and quality tools
+.env
+.tools/
+/target-*.log
+.scannerwork/
+.sonar/
+docs/phase3/evidence/performance-*/*-dashboard/
+docs/phase3/evidence/performance-*/*.log

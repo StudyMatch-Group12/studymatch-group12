@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-06",
+  "baselineCommit": "755e4f21bda6ebe741a28cbe28371c11303fbfcc",
+  "branch": "feature/86-reproducible-build-release",
+  "os": "Microsoft Windows NT 10.0.19044.0",
+  "java": "openjdk version \"21.0.10\" 2026-01-20 LTS\nOpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)",
+  "node": "v24.13.0",
+  "npmBuild": "10.9.4 (via npx)",
+  "database": "H2 isolated test databases",
+  "dockerAvailable": false
+}
