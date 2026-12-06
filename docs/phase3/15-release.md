@@ -2,7 +2,7 @@
 
 ## Estado e dependências
 
-O issue #86 prepara a instalação e os builds sobre a `main` integrada até `755e4f2`. As versões continuam `0.0.1-SNAPSHOT` no Maven e `0.1.0` no frontend. A versão 1.0.0, a tag e a publicação dependem da revisão, integração e confirmação do CI e do arranque MySQL.
+A preparação original #86 usou a base `755e4f2` e foi integrada no PR #91. Em 2026-12-06, a `main` está em `c8f1eae`, com #92, #93 e #94 também integradas e CI aprovado. As versões continuam `0.0.1-SNAPSHOT` no Maven e `0.1.0` no frontend. A versão final, a tag e a GitHub Release ainda não foram publicadas; a [#96](https://github.com/StudyMatch-Group12/studymatch-group12/issues/96) acompanha esses passos e a validação MySQL 8.4/Compose.
 
 ## Instalação limpa
 
@@ -50,7 +50,7 @@ O script `.\scripts\quality\build.ps1` automatiza estes passos e termina com err
 
 Os testes Java usam H2 isolada e dispensam MySQL. O teste de contexto está reativado com configuração H2 explícita. A correção do lockfile acrescenta apenas a dependência transitiva `yaml` em falta; não atualiza as dependências diretas da aplicação.
 
-O workflow `Build and regression` executa os testes/builds nos PRs, na `main` e manualmente. Os resultados observados localmente estão em [verification.json](evidence/verification.json), e o ambiente em [environment.json](evidence/environment.json). A execução remota só pode ser confirmada depois do push.
+O workflow `Build and regression` executa os testes/builds nos PRs, na `main` e manualmente. A preparação #86 tem os seus resultados em [verification.json](evidence/verification.json) e [environment.json](evidence/environment.json), preservados como registos históricos. O [CI de `c8f1eae`](https://github.com/StudyMatch-Group12/studymatch-group12/actions/runs/47688386770) passou nos jobs backend e frontend. A [verificação local após #94](evidence/final-20261206/verification.json) passou com 116 testes backend, 29 testes frontend e 14 asserções Postman; o [resumo de qualidade](00-quality-summary.md) identifica o âmbito de cada medição.
 
 ## Artefactos e execução
 
@@ -64,19 +64,19 @@ O workflow `Build and regression` executa os testes/builds nos PRs, na `main` e 
 
 Executar o backend com `java -jar target/studymatch-backend-0.0.1-SNAPSHOT.jar`, no terminal que contém as variáveis MySQL e do administrador. H2 e a fixture `QualityApplication` pertencem ao âmbito de teste e não integram a aplicação de produção. O frontend é uma distribuição separada; o alojamento de produção deve servir os ficheiros estáticos, encaminhar `/api` e fornecer HTTPS.
 
-Confirmar numa instalação MySQL limpa: consultar estudantes, criar um contexto com participantes, introduzir credenciais, gerar grupos, consultar uma geração anterior e exportar CSV. A [coleção Postman](../../postman/phase2.postman_collection.json) permite verificar a integração.
+O [relatório 16](16-dados-iniciais.md) conserva a validação de dados iniciais e do percurso académico em MariaDB 10.4.32. A instalação e o percurso completo em MySQL 8.4/Compose continuam por confirmar na #96. A [coleção Postman](../../postman/phase2.postman_collection.json) foi executada contra H2 após #94; as [instruções e evidência](17-integracao-final.md) permitem repetir a integração sem depender de uma base pessoal.
 
 ## Notas preparadas para v1.0.0
 
 Funcionalidades: estudantes e histórico académico, perfis de competências e cold start, contextos e participantes, grupos determinísticos de 4/5, gerações persistidas, histórico, explicações e exportação CSV. As operações de escrita de agrupamento exigem autorização.
 
-Melhorias: regressão e cobertura de regras críticas, separação da política de dimensão, cabeçalhos de segurança e redução da informação interna nos erros. A entrega inclui os relatórios JaCoCo, JMeter, ZAP e SonarQube, configuração MySQL, instalação npm limpa e CI de build/testes.
+Melhorias: regressão e cobertura de regras críticas, separação da política de dimensão, cabeçalhos de segurança, redução da informação interna nos erros, DTO de registo que impede alterações a estudantes existentes, CORS centralizado e dados iniciais de UCs/pesos. A documentação inclui JaCoCo, JMeter, ZAP e SonarQube com os respetivos âmbitos e datas, evidência de integração e instruções de build/testes.
 
-Limitações: medições com H2 e dados sintéticos; ZAP passivo de âmbito limitado; problemas de manutenção históricos; palavras-passe antigas sem migração automática; ausência de migrações de esquema; frontend de produção dependente de proxy/HTTPS. O Docker não está disponível nesta máquina: o arranque Compose/MySQL permanece pendente, tal como a confirmação do CI remoto.
+Limitações: medições com H2 e dados sintéticos; ZAP passivo de âmbito limitado; SonarQube Community Build histórico ainda sem reanálise após #92–#94; triagem de dependências pendente na [#95](https://github.com/StudyMatch-Group12/studymatch-group12/issues/95); palavras-passe antigas sem migração automática; ausência de migrações de esquema; frontend de produção dependente de proxy/HTTPS. A evidência MariaDB não substitui a validação MySQL 8.4/Compose. O CI remoto já está confirmado para `c8f1eae`; a release e a confirmação MySQL continuam na #96.
 
 ## Publicação depois da revisão
 
-1. Obter aprovação de outro membro e integrar o PR do #86. Confirmar que os restantes issues de entrega estão integrados, o CI passa e a instalação MySQL foi validada.
+1. A #86 e as correções #92–#94 já estão integradas. Antes da publicação, confirmar as restantes pendências da #96, o CI do commit de entrega e a validação MySQL 8.4/Compose.
 2. Numa branch de preparação final, alterar a versão Maven para `1.0.0` e executar `npm version 1.0.0 --no-git-tag-version` em `frontend`, atualizando manifesto e lockfile. Converter a secção Unreleased do CHANGELOG em `1.0.0` com a data real, e atualizar os caminhos do JAR na documentação.
 3. Repetir o build completo, rever e integrar essas alterações. Atualizar a `main` local com `git pull --ff-only` e confirmar que está limpa e coincide com o commit aprovado no CI.
 4. Sobre esse commit integrado, criar a tag anotada: `git tag -a v1.0.0 -m "StudyMatch v1.0.0"`. Publicar com `git push origin v1.0.0`.

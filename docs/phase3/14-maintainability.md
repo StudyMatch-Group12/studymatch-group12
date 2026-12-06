@@ -39,4 +39,6 @@ O primeiro gate depois do refactor encontrou uma asserção nova com duas chamad
 
 Evidência: [métricas antes](evidence/sonar-before/measures.json), [ficheiros antes](evidence/sonar-before/files.json), [problemas antes](evidence/sonar-before/issues-1.json), [perfil](evidence/sonar-before/profile.json), [métricas depois](evidence/sonar-after/measures.json), [ficheiros depois](evidence/sonar-after/files.json), [problemas depois](evidence/sonar-after/issues-1.json) e [gate final](evidence/sonar-after/gate.json).
 
-Os novos ficheiros ainda não têm blame Git por não terem sido commitados. O aviso SCM resultante não impede a análise; o gate baseia-se no período local registado no JSON. O servidor foi usado apenas para avaliação local e encerrado após exportar a evidência.
+Na recolha destes instantâneos, os ficheiros novos ainda não tinham blame Git por não estarem commitados. O aviso SCM não impediu a análise; o gate baseou-se no período local registado no JSON. A revisão SCM exata da execução não foi registada; os ficheiros de evidência foram depois versionados em `ab55072`. O servidor foi usado apenas para avaliação local e encerrado após a exportação.
+
+Estes valores e o Quality Gate OK pertencem à comparação histórica da #85. Não representam uma reanálise do código após #92–#94. O [resumo final](00-quality-summary.md) distingue essa análise da cobertura e testes atuais. Para uma análise futura, usar uma etiqueta diferente em `sonar.ps1`, preservando estes resultados antes/depois.
