@@ -125,3 +125,15 @@ Se faltar uma das variáveis, a API devolve `401` ao tentar criar um contexto ou
 Os novos registos de estudantes exigem uma palavra-passe e guardam o seu hash PBKDF2. As contas antigas mantêm o valor que já tinham na base de dados. Esta alteração não faz uma migração automática. Se a base contiver palavras-passe antigas em texto simples, planeia uma reposição antes de utilizar essas contas para autenticação. A credencial de administrador é configurada separadamente das contas de estudante.
 
 Para verificar a autorização no Postman, repete a criação de um contexto e a geração de grupos com um pedido válido sem credenciais, com credenciais erradas e com credenciais corretas. Os dois primeiros casos devem devolver `401` e o terceiro deve concluir a operação. Na resposta ao registo de um estudante, verifica que nem a palavra-passe nem o hash aparecem.
+
+### Gerar o hash do administrador
+
+Depois de compilar com `.\mvnw.cmd compile`, abrir `jshell --class-path target/classes`:
+
+```java
+import pt.upt.studymatch.studymatchbackend.service.PasswordHash;
+PasswordHash.create("<palavra-passe local escolhida>")
+/exit
+```
+
+Copiar o resultado completo para `GROUP_ADMIN_PASSWORD_HASH`. Em PowerShell, usar aspas simples para preservar os separadores `$`. N?o colocar a palavra-passe real em ficheiros partilhados ou no Git. Configurar as vari?veis no mesmo terminal antes de arrancar o backend. O ficheiro `.env.example` cont?m apenas campos vazios para as credenciais.
