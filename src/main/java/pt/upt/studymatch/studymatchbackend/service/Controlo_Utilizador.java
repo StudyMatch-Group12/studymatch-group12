@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pt.upt.studymatch.studymatchbackend.dto.RegistoEstudanteRequest;
 import pt.upt.studymatch.studymatchbackend.model.Estudante;
 import pt.upt.studymatch.studymatchbackend.repository.EstudanteRepository;
 
@@ -31,10 +32,12 @@ public class Controlo_Utilizador {
     }
 
     @Transactional
-    public Estudante registarEstudante(Estudante estudante) {
-        if (estudante == null) {
+    public Estudante registarEstudante(RegistoEstudanteRequest request) {
+        if (request == null) {
             throw new IllegalArgumentException("Os dados do estudante não podem ser nulos.");
         }
+        Estudante estudante = new Estudante(
+                request.nome(), request.email(), request.password(), request.numeroEstudante(), request.curso());
         if (estudante.getNome() == null || estudante.getNome().trim().isEmpty()) {
             throw new IllegalArgumentException("O nome do estudante é obrigatório.");
         }
