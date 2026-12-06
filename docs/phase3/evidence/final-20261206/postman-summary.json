@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-06",
+  "sourceCommit": "c8f1eae6417adcc27e72dcc39a05d30b33c0cfa2",
+  "collection": "postman/phase2.postman_collection.json",
+  "collectionSha256": "ee558d0576f1182fc37c562a6f58f2eee3c95bd46887f74ca69361ccd8ea94a1",
+  "runner": "Newman 6.2.1",
+  "database": "H2 2.4.240 in-memory quality fixture",
+  "baseUrl": "http://127.0.0.1:18097",
+  "startedAt": "2026-12-06T19:02:42.494Z",
+  "completedAt": "2026-12-06T19:02:47.298Z",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 24,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "requests": [
+    {
+      "name": "Criar estudante 1",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "criação 1",
+          "passed": true
+        },
+        {
+          "name": "sem palavra-passe",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Criar estudante 2",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "criação 2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Criar estudante 3",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "criação 3",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Criar estudante 4",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "criação 4",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Criação sem autorização",
+      "method": "POST",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "acesso recusado",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Criar contexto",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "contexto criado",
+          "passed": true
+        },
+        {
+          "name": "quatro estudantes",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Contexto inválido com estudante repetido",
+      "method": "POST",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "pedido inválido recusado",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Consultar contexto",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "contexto persistido",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Gerar grupos",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "geração válida",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Consultar geração",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "geração persistida",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Exportar CSV",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "CSV com quatro estudantes",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Geração inexistente",
+      "method": "GET",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "404",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
