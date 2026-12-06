@@ -31,6 +31,14 @@ A [estratégia de matching](docs/group-matching.md) descreve as regras de dimens
 O [scan de segurança](docs/security-scan.md) explica como o Drogonsec corre no CI e como ler o relatório.
 
 
+## CORS
+
+A API aplica uma política CORS única em `/api/**`. Por omissão, permite as origens locais `http://localhost:3000` e `http://localhost:5173`, os métodos GET, POST e OPTIONS e os cabeçalhos Content-Type e Authorization. Os preflights não exigem credenciais; os POSTs de agrupamento continuam a exigir autenticação. As respostas 401 incluem os cabeçalhos CORS para que o frontend autorizado possa apresentar o erro.
+
+Para outro ambiente, definir `CORS_ALLOWED_ORIGINS` no processo do backend com as origens de confiança separadas por vírgulas, incluindo esquema e porta quando aplicável, sem caminhos ou barra final. Por exemplo: `$env:CORS_ALLOWED_ORIGINS='https://studymatch.example'`. O valor substitui a lista local. Não usar `*`: a configuração recusa esse wildcard no arranque. O ficheiro `.env.example` mostra a variável, mas o Spring Boot continua a ler as variáveis do processo.
+
+O proxy React mantém o encaminhamento de `/api` para `http://localhost:8080`. Pedidos da mesma origem e clientes sem cabeçalho Origin, como Postman, continuam disponíveis segundo as regras normais de autorização. CORS controla o acesso entre origens no navegador; não substitui autenticação.
+
 ## Git Workflow
 
 All relevant development work must be associated with a GitHub Issue.
