@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "candidate": true,
+  "baseCommit": "48ef0946c19aec2f0a94cb1a02722a915ef52a7a",
+  "database": "MySQL Community Server 8.4.13",
+  "serverUpdate": "8.4.13.1",
+  "databasePort": 13306,
+  "backendPort": 18096,
+  "packagedJar": "target/studymatch-backend-1.0.0.jar",
+  "completedAt": "2026-12-06T20:08:41.459Z",
+  "catalogBefore": {
+    "weights": 19,
+    "courseUnits": 11
+  },
+  "catalogAfterRestart": {
+    "weights": 19,
+    "courseUnits": 11
+  },
+  "persistedGenerationId": 2,
+  "groups": 1,
+  "members": 4,
+  "generationUnchangedAfterRestart": true,
+  "csvUnchangedAfterRestart": true,
+  "csvSha256": "9fbd50200ef722fd8b29044f03d3c2fb3bcdfaed89f08a0509250b6ebb597fec",
+  "dockerComposeExecuted": false
+}

@@ -1,5 +1,5 @@
 // Valida o percurso nota -> perfil -> grupos numa instalação limpa. Ver docs/phase3/16-dados-iniciais.md.
-const base = 'http://127.0.0.1:8080';
+const base = process.env.STUDYMATCH_BASE_URL ?? 'http://127.0.0.1:8080';
 const utilizador = process.env.GROUP_ADMIN_USERNAME ?? 'docente';
 const palavraPasse = process.env.GROUP_ADMIN_PASSWORD;
 if (!palavraPasse) throw new Error('Defina GROUP_ADMIN_PASSWORD (a palavra-passe cujo hash está em GROUP_ADMIN_PASSWORD_HASH).');

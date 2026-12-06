@@ -57,3 +57,7 @@ Arrancar outra vez sobre a mesma base não duplica nada. Uma UC que alguém tenh
 A evidência em MySQL foi recolhida numa instalação **MariaDB 10.4.32** (a que vem com o XAMPP), numa instância descartável em `127.0.0.1:3307` e numa base nova (`studymatch_limpo`), eliminada no fim. Não foi usado MySQL 8: o comportamento do `unique` e do `AUTO_INCREMENT` é o mesmo, mas esta execução não o prova.
 
 Os alunos da validação são sintéticos. Mudanças futuras ao catálogo (um novo peso numa UC já existente) não são aplicadas automaticamente: só se carregam UCs novas.
+
+## Verificação posterior na #96
+
+A preparação da candidata 1.0.0 validou também uma base nova em MySQL Community Server 8.4.13 (update 8.4.13.1), com o JAR empacotado. Passaram as 25 verificações académicas, a coleção Postman e o reinício do backend sem alteração da geração/CSV nem duplicação de UCs/pesos. Consultar a [evidência MySQL](evidence/release-1.0.0/mysql-validation.json) e o [relatório de release](15-release.md). A evidência MariaDB acima é preservada; a nova execução não usou Docker Compose.

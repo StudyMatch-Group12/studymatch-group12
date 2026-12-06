@@ -1,0 +1,37 @@
+{
+  "candidate": true,
+  "frontend": "production build",
+  "proxy": "same origin reverse proxy preserving Host",
+  "completedAt": "2026-12-06T20:08:46.333Z",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/static/js/main.8a6fe9ba.js",
+      "status": 200
+    },
+    {
+      "path": "/api/group-generations/2",
+      "status": 200
+    },
+    {
+      "test": "write without credentials",
+      "status": 401
+    },
+    {
+      "test": "authorized write through production proxy",
+      "status": 201
+    },
+    {
+      "test": "generate groups through production proxy",
+      "status": 201,
+      "members": 4
+    },
+    {
+      "test": "export CSV through production proxy",
+      "status": 200
+    }
+  ]
+}

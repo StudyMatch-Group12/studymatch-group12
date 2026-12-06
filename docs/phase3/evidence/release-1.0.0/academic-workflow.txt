@@ -1,0 +1,27 @@
+PASS  GET /api/course-units devolve 11 UCs (esperado 11)
+PASS  Criar Aluno A: HTTP 201
+PASS  Criar Aluno B: HTTP 201
+PASS  Criar Aluno C: HTTP 201
+PASS  Criar Aluno D: HTTP 201
+PASS  Nota 18 em EI-FP para o aluno A: HTTP 201
+PASS  Nota 16 em EI-AED para o aluno A: HTTP 201
+PASS  Aluno A: Programação = nível 4 (HISTORICO_ACADEMICO); esperado 4 (HISTORICO_ACADEMICO)
+PASS  Nota 12 em EI-POO para o aluno B: HTTP 201
+PASS  Aluno B: Programação = nível 2 (HISTORICO_ACADEMICO); esperado 2 (HISTORICO_ACADEMICO)
+PASS  Aluno B: Trabalho em equipa = nível 2 (HISTORICO_ACADEMICO); esperado 2 (HISTORICO_ACADEMICO)
+PASS  Nota 15 em EI-ES para o aluno C: HTTP 201
+PASS  Aluno C: Programação = nível 3 (HISTORICO_ACADEMICO); esperado 3 (HISTORICO_ACADEMICO)
+PASS  Aluno C: Comunicação = nível 3 (HISTORICO_ACADEMICO); esperado 3 (HISTORICO_ACADEMICO)
+PASS  Aluno C: Trabalho em equipa = nível 3 (HISTORICO_ACADEMICO); esperado 3 (HISTORICO_ACADEMICO)
+PASS  Cold start do aluno D: HTTP 201
+PASS  Aluno D (antes da nota): Programação = nível 5 (AUTOAVALIACAO); esperado 5 (AUTOAVALIACAO)
+PASS  Nota 10 em EI-FP para o aluno D: HTTP 201
+PASS  Aluno D (depois da nota): Programação = nível 4 (MISTO); esperado 4 (MISTO)
+PASS  Criar contexto sem credenciais: HTTP 401 (esperado 401)
+PASS  Criar contexto com credenciais: HTTP 201
+PASS  Gerar grupos: HTTP 201
+PASS  1 grupo com 4 membros (obtido: 1 grupo(s), 4 membros)
+PASS  Indicadores presentes: média 3, diferença 1, complementares [1]
+PASS  Consultar a geração gravada: HTTP 200
+
+RESULTADO: todas as verificações passaram
