@@ -44,4 +44,4 @@ newman run postman/phase2.postman_collection.json --env-var baseUrl=http://127.0
 
 ## Limitações e estado de entrega
 
-Esta execução verifica HTTP → controller → serviço → repositório → H2 e a integração após #92–#94. Não demonstra o comportamento MySQL 8.4/Compose, não é um teste de carga e não substitui os testes de segurança/CORS. A evidência MariaDB está identificada no relatório 16; a confirmação MySQL 8.4 e a publicação da release continuam acompanhadas na [#96](https://github.com/StudyMatch-Group12/studymatch-group12/issues/96).
+Esta execução histórica verifica HTTP → controller → serviço → repositório → H2 e a integração após #92–#94. Não é um teste de carga e não substitui os testes de segurança/CORS. Posteriormente, a #96 executou a mesma coleção contra o JAR candidato 1.0.0 com MySQL 8.4.13 (update 8.4.13.1): [12 pedidos e 14 asserções sem falhas](evidence/release-1.0.0/postman-mysql-summary.json). Também foi confirmada a [persistência após reinício](evidence/release-1.0.0/mysql-validation.json). Docker Compose e publicação da release não foram executados nesta preparação.
