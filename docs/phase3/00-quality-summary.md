@@ -51,11 +51,13 @@ Os denominadores atuais (904 linhas e 264 ramos) diferem dos da comparação #82
 
 ## Integração, desempenho e entrega
 
+Atualização #96: a base integrada passou a `48ef094`, incluindo #95 e a análise SonarQube Cloud com importação JaCoCo. A candidata 1.0.0 passou os builds, testes e a validação MySQL descritos nas [Release Notes](../releases/v1.0.0.md) e na [evidência própria](evidence/release-1.0.0/verification.json). As tabelas anteriores conservam a proveniência original; não se atribuem os seus instantâneos SonarQube Community Build à candidata.
+
 - **Postman:** coleção exportada executada de ponta a ponta; [instruções, âmbito e resultados](17-integracao-final.md), com [resumo sem credenciais](evidence/final-20261206/postman-summary.json). O percurso académico com notas e cold start tem evidência própria na #94; a coleção de agrupamento não o substitui.
 - **JMeter:** baseline/carga com médias de 8,842/8,067 ms, medianas de 8/6 ms, p95 de 17/16 ms, throughput de 8,306/163,511 pedidos/s e 0% de erros. O ensaio curto não demonstrou saturação e não estima capacidade MySQL ou de produção. [Dados e interpretação](12-performance.md).
-- **Segurança:** as correções #92/#93 estão integradas. O Quality Gate OK preservado pertence à análise histórica de código novo; não demonstra ausência de problemas antigos ou de dependências. A triagem dos alertas Drogonsec continua na [#95](https://github.com/StudyMatch-Group12/studymatch-group12/issues/95). O workflow de segurança permite falhas, pelo que o seu estado verde não prova um scan limpo.
-- **Base de dados:** a evidência MariaDB da #94 está disponível. O arranque e o percurso completo em MySQL 8.4/Compose continuam por confirmar na [#96](https://github.com/StudyMatch-Group12/studymatch-group12/issues/96).
-- **Release:** versões internas ainda `0.0.1-SNAPSHOT`/`0.1.0`, CHANGELOG Unreleased e nenhuma GitHub Release publicada na consulta registada. A #96 acompanha versionamento, tag, notas e artefactos; a #97 consolida a documentação e não publica a release.
+- **Segurança:** #92/#93 e a [triagem #95](18-triagem-dependencias.md) estão integradas. O Quality Gate Community Build preservado pertence à análise histórica de código novo. O CI Cloud de `48ef094` passou e importou JaCoCo. O workflow Drogonsec distingue falhas técnicas de findings, mantendo alertas informativos; o seu estado verde continua sem provar ausência de vulnerabilidades.
+- **Base de dados:** a evidência MariaDB da #94 é histórica. A #96 validou o JAR candidato 1.0.0 em MySQL 8.4.13 (update 8.4.13.1), incluindo notas, perfis, cold start, grupos, CSV e persistência após reinício. Docker Compose não foi executado.
+- **Release:** versões 1.0.0, CHANGELOG, notas e pacotes candidatos preparados na #96. Não houve criação de commit, tag ou GitHub Release nesta preparação. A publicação requer revisão, integração, CI e regeneração dos artefactos a partir do commit final limpo.
 
 ## Repetir a verificação
 
