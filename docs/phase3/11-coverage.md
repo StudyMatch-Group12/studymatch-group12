@@ -37,6 +37,6 @@ Para repetir a baseline, fazer checkout de `04dbeae` numa pasta separada, copiar
 
 ## Limitações
 
-Continuam a existir áreas menos cobertas, sobretudo controllers e modelos antigos, que ficam fora desta issue. O teste de arranque `StudymatchBackendApplicationTests` continua desativado, como estava antes. Cobertura mede execução, não prova por si só a qualidade das asserções.
+Esta comparação é histórica da #82. Nessa altura, o teste de arranque `StudymatchBackendApplicationTests` estava desativado; a #86 reativou-o com H2 isolada. A verificação atual após #94 tem 116 testes sem testes ignorados e cobertura de 84,85% de linhas e 80,30% de ramos, com denominadores diferentes dos da comparação acima. Consultar o [resumo final](00-quality-summary.md) e a [evidência atual](evidence/final-20261206/coverage-summary.json). Existem áreas menos cobertas; cobertura mede execução, não prova por si só a qualidade das asserções. Para novas medições, usar uma etiqueta própria no script e preservar os ficheiros before/after desta comparação.
 
 Referência: [integração JaCoCo no SonarQube](https://docs.sonarsource.com/sonarqube-server/2026.1/analyzing-source-code/test-coverage/java-test-coverage).

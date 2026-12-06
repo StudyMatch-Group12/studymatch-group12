@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-06",
+  "sourceCommit": "c8f1eae6417adcc27e72dcc39a05d30b33c0cfa2",
+  "scope": "Verification after integration of #92, #93 and #94; documentation-only #97",
+  "environment": {
+    "os": "Windows 10",
+    "java": "Temurin 25.0.4.1+1",
+    "compilerRelease": "21",
+    "maven": "3.9.16 (wrapper)",
+    "springBoot": "4.1.1",
+    "h2": "2.4.240",
+    "node": "24.22.3",
+    "jacoco": "0.8.13",
+    "surefire": "3.5.6",
+    "newman": "6.2.1"
+  },
+  "workingTreeNotes": [
+    "Existing local edits duplicate the same CORS property values in .env.example and application.properties; preserved and not part of #97.",
+    "No uncommitted changes to Java or frontend source code during verification."
+  ],
+  "backend": {
+    "command": "mvnw.cmd --batch-mode clean test package",
+    "exitCode": 0,
+    "suites": 24,
+    "tests": 116,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "jacocoCheck": "PASS"
+  },
+  "frontend": {
+    "command": "CI=true react-scripts test --watchAll=false --runInBand",
+    "exitCode": 0,
+    "suites": 8,
+    "tests": 29,
+    "failures": 0,
+    "build": "Verified by GitHub CI run 47688386770; not repeated locally for #97."
+  },
+  "postman": {
+    "collection": "postman/phase2.postman_collection.json",
+    "requests": 12,
+    "assertions": 14,
+    "failures": 0,
+    "database": "H2 disposable in-memory fixture",
+    "summary": "postman-summary.json"
+  },
+  "historicalEvidence": {
+    "sonar": "Existing Community Build snapshots saved in ab55072ad1811e09e324eb13676a582e66b2d72f; not rerun for #97.",
+    "jmeter": "Existing 2026-12-03 baseline/load results; not rerun for #97.",
+    "zap": "Existing before/after passive scan; not rerun for #97.",
+    "database": "#94 evidence: MariaDB 10.4.32; no MySQL 8.4 / Compose validation demonstrated."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-06",
+  "sourceCommit": "c8f1eae6417adcc27e72dcc39a05d30b33c0cfa2",
+  "tool": "JaCoCo 0.8.13",
+  "scope": "src/main/java; all production classes, no added exclusions",
+  "total": {
+    "INSTRUCTION": {
+      "covered": 3416,
+      "missed": 506,
+      "total": 3922,
+      "percent": 87.1
+    },
+    "BRANCH": {
+      "covered": 212,
+      "missed": 52,
+      "total": 264,
+      "percent": 80.3
+    },
+    "LINE": {
+      "covered": 767,
+      "missed": 137,
+      "total": 904,
+      "percent": 84.85
+    },
+    "COMPLEXITY": {
+      "covered": 296,
+      "missed": 121,
+      "total": 417,
+      "percent": 70.98
+    },
+    "METHOD": {
+      "covered": 215,
+      "missed": 70,
+      "total": 285,
+      "percent": 75.44
+    },
+    "CLASS": {
+      "covered": 50,
+      "missed": 4,
+      "total": 54,
+      "percent": 92.59
+    }
+  },
+  "criticalClasses": {
+    "pt/upt/studymatch/studymatchbackend/service/GroupMatcher": {
+      "INSTRUCTION": {
+        "covered": 286,
+        "missed": 0,
+        "total": 286,
+        "percent": 100.0
+      },
+      "BRANCH": {
+        "covered": 22,
+        "missed": 0,
+        "total": 22,
+        "percent": 100.0
+      },
+      "LINE": {
+        "covered": 63,
+        "missed": 0,
+        "total": 63,
+        "percent": 100.0
+      },
+      "COMPLEXITY": {
+        "covered": 26,
+        "missed": 0,
+        "total": 26,
+        "percent": 100.0
+      },
+      "METHOD": {
+        "covered": 15,
+        "missed": 0,
+        "total": 15,
+        "percent": 100.0
+      },
+      "CLASS": {
+        "covered": 1,
+        "missed": 0,
+        "total": 1,
+        "percent": 100.0
+      }
+    },
+    "pt/upt/studymatch/studymatchbackend/config/GroupingAuthorizationFilter": {
+      "INSTRUCTION": {
+        "covered": 123,
+        "missed": 0,
+        "total": 123,
+        "percent": 100.0
+      },
+      "BRANCH": {
+        "covered": 20,
+        "missed": 0,
+        "total": 20,
+        "percent": 100.0
+      },
+      "LINE": {
+        "covered": 28,
+        "missed": 0,
+        "total": 28,
+        "percent": 100.0
+      },
+      "COMPLEXITY": {
+        "covered": 13,
+        "missed": 0,
+        "total": 13,
+        "percent": 100.0
+      },
+      "METHOD": {
+        "covered": 3,
+        "missed": 0,
+        "total": 3,
+        "percent": 100.0
+      },
+      "CLASS": {
+        "covered": 1,
+        "missed": 0,
+        "total": 1,
+        "percent": 100.0
+      }
+    }
+  }
+}

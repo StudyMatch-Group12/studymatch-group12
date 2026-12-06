@@ -20,16 +20,22 @@
 - Scan passivo ZAP antes/depois e testes manuais HTTP da API.
 - Cabeçalhos `nosniff` e `no-store`; erros de registo deixam de devolver detalhes internos.
 - Separação da política de dimensões e das responsabilidades do matching.
-- Análise SonarQube antes/depois, com Quality Gate final aprovado.
+- Análise SonarQube antes/depois, com Quality Gate aprovado no instantâneo histórico do refactor.
 - Agente Mockito explícito, compatível com JaCoCo, e teste de arranque reativado com H2.
 - Correção mínima do lockfile npm para permitir `npm ci`.
 - CI de build/testes, MySQL via Compose e documentação de execução e entrega.
+- Registo com DTO e criação de uma entidade nova no servidor, impedindo alterações a estudantes existentes por IDs enviados no pedido (#92).
+- Política CORS centralizada, com origens configuráveis, tratamento de preflights e respostas de autorização (#93).
+- Dados iniciais transacionais de 11 UCs e 19 pesos, preservando UCs existentes; evidência do percurso académico em MariaDB 10.4.32 (#94).
+- Resumo das seis métricas obrigatórias, proveniência dos resultados e comparação das melhorias; verificação após #94 com 116 testes backend, 29 frontend e 14 asserções Postman (#97). Ver [resumo de qualidade](docs/phase3/00-quality-summary.md).
 
 ### Limitações conhecidas
 
 - As medições de desempenho usam H2 local e dados sintéticos; não representam MySQL em produção.
 - O scan ZAP é passivo sobre seis endpoints; não cobre toda a aplicação nem substitui uma auditoria.
-- Permanecem problemas de manutenção anteriores, listados na evidência SonarQube.
+- Permanecem problemas de manutenção anteriores, listados na evidência SonarQube; o instantâneo Community Build não foi repetido após #92–#94.
+- A triagem dos alertas de dependências é acompanhada na #95; o estado verde do workflow de segurança não prova ausência de vulnerabilidades.
+- A evidência MariaDB 10.4.32 não demonstra o arranque em MySQL 8.4/Compose, ainda acompanhado na #96.
 - Contas antigas em texto simples não são migradas automaticamente.
 - O frontend de produção precisa de alojamento estático, proxy `/api` e HTTPS.
-- A publicação, tag e mudança de versão para v1.0.0 ficam pendentes da revisão e integração.
+- A publicação, tag e mudança de versão para v1.0.0 continuam pendentes na #96. A #86 e as correções #92–#94 já estão integradas e o CI de `c8f1eae` passou.

@@ -45,7 +45,7 @@ Arrancar outra vez sobre a mesma base não duplica nada. Uma UC que alguém tenh
 ## Verificação
 
 - Teste `UnidadesCurricularesIniciaisTest` (H2): 11 UCs, todas com pesos; voltar a carregar não muda o total; uma UC alterada à mão e sem pesos fica como estava.
-- Instalação limpa em MySQL: 3 competências, 11 UCs e 19 pesos ao primeiro arranque e **as mesmas** contagens ao segundo ([unidades e pesos](evidence/dados-iniciais/unidades-e-pesos.txt)).
+- Instalação limpa em MariaDB 10.4.32: 3 competências, 11 UCs e 19 pesos ao primeiro arranque e **as mesmas** contagens ao segundo ([unidades e pesos](evidence/dados-iniciais/unidades-e-pesos.txt)). Esta execução não é uma validação MySQL 8.4.
 - Percurso completo com `scripts/quality/validar-dados-iniciais.mjs` ([resultado](evidence/dados-iniciais/validacao-percurso.txt)), 25 verificações:
   - as UCs aparecem em `GET /api/course-units`;
   - uma nota produz o nível esperado: 18 em EI-FP e 16 em EI-AED dão média ponderada 16,95 e nível 4 em Programação; 12 em EI-POO dá nível 2 em Programação e em Trabalho em equipa; 15 em EI-ES dá nível 3 nas três competências;

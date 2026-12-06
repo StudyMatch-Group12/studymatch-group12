@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-06",
+  "sourceCommit": "c8f1eae6417adcc27e72dcc39a05d30b33c0cfa2",
+  "runs": [
+    {
+      "id": 47688386770,
+      "name": "Build and regression",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/StudyMatch-Group12/studymatch-group12/actions/runs/47688386770",
+      "completedAt": "2026-12-06T18:58:04Z"
+    },
+    {
+      "id": 47688386663,
+      "name": "Security Scan",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/StudyMatch-Group12/studymatch-group12/actions/runs/47688386663",
+      "completedAt": "2026-12-06T18:57:50Z"
+    }
+  ],
+  "releases": [],
+  "issues": {
+    "92": "closed",
+    "93": "closed",
+    "94": "closed",
+    "95": "open",
+    "96": "open",
+    "97": "open"
+  }
+}
