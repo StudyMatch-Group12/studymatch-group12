@@ -29,9 +29,8 @@ jobs:
         run: sh ./mvnw -B -q dependency:resolve
 
       - name: Correr o Drogonsec
-        # O Drogonsec termina com erro quando encontra vulnerabilidades
-        # HIGH ou CRITICAL. Nesta versão o scan só informa e não bloqueia o PR.
-        continue-on-error: true
+        # O Drogonsec termina com código 1 quando encontra alertas HIGH ou CRITICAL, mas também
+        # quando falha. O código não distingue os dois casos: ver o último passo, que valida o relatório.
         run: |
           scan() {
             docker run --rm \
@@ -87,3 +86,14 @@ jobs:
             drogonsec-report.json
           if-no-files-found: warn
           retention-days: 14
+
+      # Alertas encontrados informam e não bloqueiam. Sem relatório válido o scanner falhou: o job falha.
+      - name: Verificar que o scanner produziu um relatório válido
+        if: always()
+        run: |
+          if test -s drogonsec-report.html && grep -q '"total_findings"' drogonsec-report.json; then
+            echo "Relatório válido: o scanner correu e os alertas, se existirem, só informam."
+          else
+            echo "::error::O Drogonsec não gerou um relatório válido (falha do scanner, não alertas)."
+            exit 1
+          fi

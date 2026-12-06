@@ -1,6 +1,9 @@
 // Valida o percurso nota -> perfil -> grupos numa instalação limpa. Ver docs/phase3/16-dados-iniciais.md.
 const base = 'http://127.0.0.1:8080';
-const auth = 'Basic ' + Buffer.from('docente:segredo-limpo').toString('base64');
+const utilizador = process.env.GROUP_ADMIN_USERNAME ?? 'docente';
+const palavraPasse = process.env.GROUP_ADMIN_PASSWORD;
+if (!palavraPasse) throw new Error('Defina GROUP_ADMIN_PASSWORD (a palavra-passe cujo hash está em GROUP_ADMIN_PASSWORD_HASH).');
+const auth = 'Basic ' + Buffer.from(`${utilizador}:${palavraPasse}`).toString('base64');
 const json = { 'Content-Type': 'application/json' };
 let falhas = 0;
 const linha = (ok, texto) => { if (!ok) falhas++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${texto}`); };
@@ -19,7 +22,7 @@ const sufixo = Date.now();
 const alunos = {};
 for (const [chave, nome] of [['A', 'Aluno A'], ['B', 'Aluno B'], ['C', 'Aluno C'], ['D', 'Aluno D']]) {
   const numero = `V${sufixo}${chave}`;
-  const r = await chamar('POST', '/api/estudantes', { nome, email: `validacao-${sufixo}-${chave}@upt.pt`, password: 'segredo-aluno', numeroEstudante: numero, curso: 'EI' });
+  const r = await chamar('POST', '/api/estudantes', { nome, email: `validacao-${sufixo}-${chave}@upt.pt`, password: crypto.randomUUID(), numeroEstudante: numero, curso: 'EI' });
   alunos[chave] = { id: r.dados.id, numero };
   linha(r.status === 201, `Criar ${nome}: HTTP ${r.status}`);
 }
