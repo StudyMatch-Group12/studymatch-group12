@@ -12,7 +12,6 @@ import pt.upt.studymatch.studymatchbackend.service.AcademicHistoryService;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "*")
 public class AcademicHistoryController {
 
     private final AcademicHistoryService academicHistoryService;
