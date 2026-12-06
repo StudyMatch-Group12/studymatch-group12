@@ -1,0 +1,2031 @@
+{
+  "version": "0.4.0",
+  "scan_time": "2026-12-06T18:55:10Z",
+  "duration": "5.456482579s",
+  "target": "/scan",
+  "stats": {
+    "total_findings": 101,
+    "critical": 47,
+    "high": 37,
+    "medium": 2,
+    "low": 15,
+    "info": 0,
+    "sast_count": 15,
+    "sca_count": 84,
+    "leaks_count": 2
+  },
+  "sast_findings": [
+    {
+      "id": "JS-004-validar-dados-iniciais.mjs-22",
+      "type": "SAST",
+      "language": "JavaScript",
+      "severity": "HIGH",
+      "title": "Hardcoded API key or secret",
+      "description": "Hardcoded secrets in JavaScript/TypeScript source code are exposed to all users who can access the source (especially frontend code).",
+      "file": "/scan/scripts/quality/validar-dados-iniciais.mjs",
+      "line": 22,
+      "column": 107,
+      "code": "const alunos = {};\nfor (const [chave, nome] of [['A', 'Aluno A'], ['B', 'Aluno B'], ['C', 'Aluno C'], ['D', 'Aluno D']]) {\n  const numero = `V${sufixo}${chave}`;\n  const r = await chamar('POST', '/api/estudantes', { nome, email: `validacao-${sufixo}-${chave}@upt.pt`, password: 'segredo-aluno', numeroEstudante: numero, curso: 'EI' });\n  alunos[chave] = { id: r.dados.id, numero };\n  linha(r.status === 201, `Criar ${nome}: HTTP ${r.status}`);\n}",
+      "rule_id": "JS-004",
+      "owasp": "A04:2025 - Cryptographic Failures",
+      "cwe": "CWE-259",
+      "cvss": 8,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/259.html"
+      ],
+      "remediation": "Use environment variables (process.env.API_KEY). For frontend, use a backend proxy to hide credentials from clients.",
+      "false_positive": false,
+      "fingerprint": "ad03ecdba723435e"
+    },
+    {
+      "id": "JAVA-003-CorsPolicyIntegrationTest.java-43",
+      "type": "SAST",
+      "language": "Java",
+      "severity": "LOW",
+      "title": "Hardcoded password or secret",
+      "description": "[test file] Credentials hardcoded in Java source code are easily discovered and cannot be rotated without a code deployment. — test/fixture path; downgraded to LOW.",
+      "file": "/scan/src/test/java/pt/upt/studymatch/studymatchbackend/config/CorsPolicyIntegrationTest.java",
+      "line": 43,
+      "column": 39,
+      "code": "@Transactional\nclass CorsPolicyIntegrationTest {\n    private static final String TRUSTED_ORIGIN = \"http://localhost:3000\";\n    private static final String ADMIN_PASSWORD = \"cors-test-password\";\n    private static final JsonMapper JSON = JsonMapper.builder().build();\n\n    @DynamicPropertySource",
+      "rule_id": "JAVA-003",
+      "owasp": "A04:2025 - Cryptographic Failures",
+      "cwe": "CWE-259",
+      "cvss": 8,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/259.html"
+      ],
+      "remediation": "Use environment variables or a secrets manager. Spring Boot: @Value(\"${app.secret}\") or Spring Cloud Vault.",
+      "false_positive": false,
+      "fingerprint": "44f402b0de4232b0"
+    },
+    {
+      "id": "JAVA-003-StudentRegistrationApiTest.java-41",
+      "type": "SAST",
+      "language": "Java",
+      "severity": "LOW",
+      "title": "Hardcoded password or secret",
+      "description": "[test file] Credentials hardcoded in Java source code are easily discovered and cannot be rotated without a code deployment. — test/fixture path; downgraded to LOW.",
+      "file": "/scan/src/test/java/pt/upt/studymatch/studymatchbackend/controller/StudentRegistrationApiTest.java",
+      "line": 41,
+      "column": 33,
+      "code": "@Transactional\nclass StudentRegistrationApiTest {\n    private static final JsonMapper JSON = JsonMapper.builder().build();\n    private static final String PASSWORD = \"registration-test-password\";\n\n    @Autowired MockMvc mvc;\n    @Autowired EstudanteRepository students;",
+      "rule_id": "JAVA-003",
+      "owasp": "A04:2025 - Cryptographic Failures",
+      "cwe": "CWE-259",
+      "cvss": 8,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/259.html"
+      ],
+      "remediation": "Use environment variables or a secrets manager. Spring Boot: @Value(\"${app.secret}\") or Spring Cloud Vault.",
+      "false_positive": false,
+      "fingerprint": "6ca0816d78019df3"
+    },
+    {
+      "id": "JS-014-GroupResults.jsx-18",
+      "type": "SAST",
+      "language": "JavaScript",
+      "severity": "LOW",
+      "title": "Unhandled promise rejection",
+      "description": "Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.",
+      "file": "/scan/frontend/src/pages/GroupResults.jsx",
+      "line": 18,
+      "column": 13,
+      "code": "        let active = true;\n        setCompetencies(null);\n        getStudentCompetencies(member.studentNumber)\n            .then(({ data }) =\u003e { if (active) setCompetencies(data); })\n            .catch(() =\u003e { if (active) setCompetencies([]); });\n        return () =\u003e { active = false; };\n    }, [member.studentNumber]);",
+      "rule_id": "JS-014",
+      "owasp": "A10:2025 - Mishandling of Exceptional Conditions",
+      "cwe": "CWE-390",
+      "cvss": 3.7,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/390.html"
+      ],
+      "remediation": "Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net.",
+      "false_positive": false,
+      "fingerprint": "9831d66c6b0d8677"
+    },
+    {
+      "id": "JS-014-GroupResults.jsx-48",
+      "type": "SAST",
+      "language": "JavaScript",
+      "severity": "LOW",
+      "title": "Unhandled promise rejection",
+      "description": "Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.",
+      "file": "/scan/frontend/src/pages/GroupResults.jsx",
+      "line": 48,
+      "column": 13,
+      "code": "        setSelected(null);\n        setError('');\n        getGroupGenerations(contextId)\n            .then(({ data }) =\u003e {\n                if (!active) return;\n                setGenerations(data);\n                setSelected(data[0] || null);",
+      "rule_id": "JS-014",
+      "owasp": "A10:2025 - Mishandling of Exceptional Conditions",
+      "cwe": "CWE-390",
+      "cvss": 3.7,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/390.html"
+      ],
+      "remediation": "Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net.",
+      "false_positive": false,
+      "fingerprint": "63b2817c99d18049"
+    },
+    {
+      "id": "JS-014-GroupResults.jsx-62",
+      "type": "SAST",
+      "language": "JavaScript",
+      "severity": "LOW",
+      "title": "Unhandled promise rejection",
+      "description": "Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.",
+      "file": "/scan/frontend/src/pages/GroupResults.jsx",
+      "line": 62,
+      "column": 13,
+      "code": "        let active = true;\n\n        getCompetencies()\n            .then(({ data }) =\u003e {\n                if (active) {\n                    setCompetencyNames(\n                        Object.fromEntries(data.map(item =\u003e [item.id, item.nome]))",
+      "rule_id": "JS-014",
+      "owasp": "A10:2025 - Mishandling of Exceptional Conditions",
+      "cwe": "CWE-390",
+      "cvss": 3.7,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/390.html"
+      ],
+      "remediation": "Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net.",
+      "false_positive": false,
+      "fingerprint": "478c84001efaef0d"
+    },
+    {
+      "id": "JS-014-GroupingContexts.jsx-26",
+      "type": "SAST",
+      "language": "JavaScript",
+      "severity": "LOW",
+      "title": "Unhandled promise rejection",
+      "description": "Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.",
+      "file": "/scan/frontend/src/pages/GroupingContexts.jsx",
+      "line": 26,
+      "column": 13,
+      "code": "            searchStudents({}),\n            getGroupingContexts(),\n        ])\n            .then(([studentResponse, contextResponse]) =\u003e {\n                if (!active) return;\n                setStudents(studentResponse.data);\n                setContexts(contextResponse.data);",
+      "rule_id": "JS-014",
+      "owasp": "A10:2025 - Mishandling of Exceptional Conditions",
+      "cwe": "CWE-390",
+      "cvss": 3.7,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/390.html"
+      ],
+      "remediation": "Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net.",
+      "false_positive": false,
+      "fingerprint": "9ac6480da103aa0f"
+    },
+    {
+      "id": "JS-014-StudentList.js-17",
+      "type": "SAST",
+      "language": "JavaScript",
+      "severity": "LOW",
+      "title": "Unhandled promise rejection",
+      "description": "Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.",
+      "file": "/scan/frontend/src/pages/StudentList.js",
+      "line": 17,
+      "column": 13,
+      "code": "\n    useEffect(() =\u003e {\n        getCourses()\n            .then((response) =\u003e setCourses(response.data))\n            .catch(() =\u003e setCourses([]));\n    }, []);\n",
+      "rule_id": "JS-014",
+      "owasp": "A10:2025 - Mishandling of Exceptional Conditions",
+      "cwe": "CWE-390",
+      "cvss": 3.7,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/390.html"
+      ],
+      "remediation": "Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net.",
+      "false_positive": false,
+      "fingerprint": "17cd017f36bc85e7"
+    },
+    {
+      "id": "JS-014-StudentList.js-27",
+      "type": "SAST",
+      "language": "JavaScript",
+      "severity": "LOW",
+      "title": "Unhandled promise rejection",
+      "description": "Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.",
+      "file": "/scan/frontend/src/pages/StudentList.js",
+      "line": 27,
+      "column": 17,
+      "code": "        const timer = setTimeout(() =\u003e {\n            setLoading(true);\n            searchStudents(filters)\n                .then((response) =\u003e {\n                    if (!cancelled) {\n                        setStudents(response.data);\n                        setError(null);",
+      "rule_id": "JS-014",
+      "owasp": "A10:2025 - Mishandling of Exceptional Conditions",
+      "cwe": "CWE-390",
+      "cvss": 3.7,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/390.html"
+      ],
+      "remediation": "Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net.",
+      "false_positive": false,
+      "fingerprint": "4509b498b036cc50"
+    },
+    {
+      "id": "JS-014-StudentProfile.js-24",
+      "type": "SAST",
+      "language": "JavaScript",
+      "severity": "LOW",
+      "title": "Unhandled promise rejection",
+      "description": "Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.",
+      "file": "/scan/frontend/src/pages/StudentProfile.js",
+      "line": 24,
+      "column": 13,
+      "code": "\n        // The competency profile API is keyed by student number, so load the student first\n        getStudentById(studentId)\n            .then((studentResponse) =\u003e {\n                setStudent(studentResponse.data);\n                return Promise.all([\n                    getStudentCompetencies(studentResponse.data.numeroEstudante),",
+      "rule_id": "JS-014",
+      "owasp": "A10:2025 - Mishandling of Exceptional Conditions",
+      "cwe": "CWE-390",
+      "cvss": 3.7,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/390.html"
+      ],
+      "remediation": "Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net.",
+      "false_positive": false,
+      "fingerprint": "c66abc54ad363310"
+    },
+    {
+      "id": "JS-014-StudentProfile.js-31",
+      "type": "SAST",
+      "language": "JavaScript",
+      "severity": "LOW",
+      "title": "Unhandled promise rejection",
+      "description": "Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.",
+      "file": "/scan/frontend/src/pages/StudentProfile.js",
+      "line": 31,
+      "column": 13,
+      "code": "                    getStudentEnrollments(studentId),\n                ]);\n            })\n            .then(async ([competenciesResponse, enrollmentsResponse]) =\u003e {\n                const competencies = competenciesResponse.data;\n                const hasGrades = enrollmentsResponse.data.some((item) =\u003e item.grade != null);\n                setRadarData(formatCompetenciesForRadar(competencies));",
+      "rule_id": "JS-014",
+      "owasp": "A10:2025 - Mishandling of Exceptional Conditions",
+      "cwe": "CWE-390",
+      "cvss": 3.7,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/390.html"
+      ],
+      "remediation": "Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net.",
+      "false_positive": false,
+      "fingerprint": "7588432a8db9be17"
+    },
+    {
+      "id": "JS-014-reportWebVitals.js-3",
+      "type": "SAST",
+      "language": "JavaScript",
+      "severity": "LOW",
+      "title": "Unhandled promise rejection",
+      "description": "Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.",
+      "file": "/scan/frontend/src/reportWebVitals.js",
+      "line": 3,
+      "column": 25,
+      "code": "const reportWebVitals = onPerfEntry =\u003e {\n  if (onPerfEntry \u0026\u0026 onPerfEntry instanceof Function) {\n    import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) =\u003e {\n      getCLS(onPerfEntry);\n      getFID(onPerfEntry);\n      getFCP(onPerfEntry);",
+      "rule_id": "JS-014",
+      "owasp": "A10:2025 - Mishandling of Exceptional Conditions",
+      "cwe": "CWE-390",
+      "cvss": 3.7,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/390.html"
+      ],
+      "remediation": "Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net.",
+      "false_positive": false,
+      "fingerprint": "165fe4cb7d85ab15"
+    },
+    {
+      "id": "HTML-002-zap-report.html-2",
+      "type": "SAST",
+      "language": "HTML",
+      "severity": "LOW",
+      "title": "Missing Content Security Policy (CSP)",
+      "description": "This HTML document defines no Content-Security-Policy, so it relies entirely on other XSS defenses.",
+      "file": "/scan/docs/phase3/evidence/security-after/zap-report.html",
+      "line": 2,
+      "column": 1,
+      "code": "\u003c!DOCTYPE html\u003e\n\u003chtml\u003e\n\u003chead\u003e\n\u003cMETA http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" /\u003e\n\u003ctitle\u003eZAP Scanning Report\u003c/title\u003e",
+      "rule_id": "HTML-002",
+      "owasp": "A02:2025 - Security Misconfiguration",
+      "cwe": "CWE-693",
+      "cvss": 3.1,
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"
+      ],
+      "remediation": "Add a CSP via meta tag (\u003cmeta http-equiv=\"Content-Security-Policy\" ...\u003e) or an HTTP response header.",
+      "false_positive": false,
+      "fingerprint": "29fcef9b788ed7a9"
+    },
+    {
+      "id": "HTML-002-zap-report.html-2",
+      "type": "SAST",
+      "language": "HTML",
+      "severity": "LOW",
+      "title": "Missing Content Security Policy (CSP)",
+      "description": "This HTML document defines no Content-Security-Policy, so it relies entirely on other XSS defenses.",
+      "file": "/scan/docs/phase3/evidence/security-before/zap-report.html",
+      "line": 2,
+      "column": 1,
+      "code": "\u003c!DOCTYPE html\u003e\n\u003chtml\u003e\n\u003chead\u003e\n\u003cMETA http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" /\u003e\n\u003ctitle\u003eZAP Scanning Report\u003c/title\u003e",
+      "rule_id": "HTML-002",
+      "owasp": "A02:2025 - Security Misconfiguration",
+      "cwe": "CWE-693",
+      "cvss": 3.1,
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"
+      ],
+      "remediation": "Add a CSP via meta tag (\u003cmeta http-equiv=\"Content-Security-Policy\" ...\u003e) or an HTTP response header.",
+      "false_positive": false,
+      "fingerprint": "09c906eaa5868d4d"
+    },
+    {
+      "id": "HTML-002-index.html-2",
+      "type": "SAST",
+      "language": "HTML",
+      "severity": "LOW",
+      "title": "Missing Content Security Policy (CSP)",
+      "description": "This HTML document defines no Content-Security-Policy, so it relies entirely on other XSS defenses.",
+      "file": "/scan/frontend/public/index.html",
+      "line": 2,
+      "column": 1,
+      "code": "\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n  \u003chead\u003e\n    \u003cmeta charset=\"utf-8\" /\u003e\n    \u003clink rel=\"icon\" href=\"%PUBLIC_URL%/favicon.ico\" /\u003e",
+      "rule_id": "HTML-002",
+      "owasp": "A02:2025 - Security Misconfiguration",
+      "cwe": "CWE-693",
+      "cvss": 3.1,
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"
+      ],
+      "remediation": "Add a CSP via meta tag (\u003cmeta http-equiv=\"Content-Security-Policy\" ...\u003e) or an HTTP response header.",
+      "false_positive": false,
+      "fingerprint": "46e376997506f55a"
+    }
+  ],
+  "sca_findings": [
+    {
+      "package_name": "body-parser",
+      "package_version": "1.20.8",
+      "fixed_version": "1.20.9",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-111181",
+      "cvss": 9,
+      "description": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "express"
+      ],
+      "fingerprint": "eb7dd9abda3010a2"
+    },
+    {
+      "package_name": "fast-uri",
+      "package_version": "3.1.8",
+      "fixed_version": "3.1.9",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-110306",
+      "cvss": 9,
+      "description": "fast-uri vulnerable to URI scheme spoofing via percent-encoded scheme decoding",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-w74x-v6f9-j3xg",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "@pmmmwh/react-refresh-webpack-plugin",
+        "schema-utils",
+        "ajv"
+      ],
+      "fingerprint": "40b9a3811bc3e5fe"
+    },
+    {
+      "package_name": "http-proxy-middleware",
+      "package_version": "4.2.0",
+      "fixed_version": "4.2.2",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-140102",
+      "cvss": 9,
+      "description": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-hvp5-3mrg-q5hg",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": true,
+      "fingerprint": "7f3f3671192b3b89"
+    },
+    {
+      "package_name": "http-proxy-middleware",
+      "package_version": "2.0.10",
+      "fixed_version": "2.0.12",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-140102",
+      "cvss": 9,
+      "description": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-hvp5-3mrg-q5hg",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server"
+      ],
+      "fingerprint": "373101405729f52e"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-118779",
+      "cvss": 9,
+      "description": "Forge: Regular expression denial of service in PEM decoding (pem.decode)",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-7wch-p9px-956x",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "6103e96186d26401"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-118782",
+      "cvss": 9,
+      "description": "Forge: PKCS#12 MAC forgery and constant-key PBE via zero iteration count",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-jc66-7q78-782g",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "fb5253d2fc111d81"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-119187",
+      "cvss": 9,
+      "description": "Forge: Denial of service in TLS record processing via call stack exhaustion",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-hqq3-7jhf-c5jx",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "5a481a0ed5dd7314"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-119188",
+      "cvss": 9,
+      "description": "Forge: Denial of service in TLS record processing via a record interleaved with a fragmented handshake message",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-8hrf-8g6f-7xwp",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "783e128f0d4e77a6"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-119191",
+      "cvss": 9,
+      "description": "Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-rhr8-3pm8-cq29",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "8da8c2be23ec501f"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-119192",
+      "cvss": 9,
+      "description": "Forge: RSA PKCS#1 v1.5 signature forgery via non-canonical DigestInfo encoding",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-6qrw-m8cv-hcxf",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "da5032b98d73060e"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-85393",
+      "cvss": 9,
+      "description": "node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-2g46-22mc-6gwp",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "2e76e94e65eee298"
+    },
+    {
+      "package_name": "nth-check",
+      "package_version": "1.0.2",
+      "fixed_version": "2.0.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2021-3803",
+      "cvss": 9,
+      "description": "Inefficient Regular Expression Complexity in nth-check",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-rp65-9cf3-cjxr",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "@svgr/webpack",
+        "@svgr/plugin-svgo",
+        "svgo",
+        "css-select"
+      ],
+      "fingerprint": "7b39e954d874b552"
+    },
+    {
+      "package_name": "org.apache.tomcat.embed:tomcat-embed-core",
+      "package_version": "11.0.24",
+      "fixed_version": "11.0.25",
+      "ecosystem": "maven",
+      "manifest_file": "/scan/pom.xml",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-65182",
+      "cvss": 9,
+      "description": "Apache Tomcat has an Improper Access Control, Incorrect Authorization vulnerability",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-gcx9-497g-6cp6",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-tomcat",
+        "org.springframework.boot:spring-boot-starter-tomcat-runtime"
+      ],
+      "fingerprint": "4922bc12c6b7171d"
+    },
+    {
+      "package_name": "org.apache.tomcat.embed:tomcat-embed-core",
+      "package_version": "11.0.24",
+      "fixed_version": "11.0.25",
+      "ecosystem": "maven",
+      "manifest_file": "/scan/pom.xml",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-65637",
+      "cvss": 9,
+      "description": "Apache Tomcat - HTTP/2 no-authority bypass of strict SNI validation",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-f525-44xv-f2qj",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-tomcat",
+        "org.springframework.boot:spring-boot-starter-tomcat-runtime"
+      ],
+      "fingerprint": "d8bc3b043a1f5480"
+    },
+    {
+      "package_name": "org.apache.tomcat.embed:tomcat-embed-core",
+      "package_version": "11.0.24",
+      "fixed_version": "11.0.25",
+      "ecosystem": "maven",
+      "manifest_file": "/scan/pom.xml",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-65905",
+      "cvss": 9,
+      "description": "Apache Tomcat's DIGEST authenticator has an Authentication Bypass by Capture-replay vulnerability",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-9xv2-5v5q-p794",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-tomcat",
+        "org.springframework.boot:spring-boot-starter-tomcat-runtime"
+      ],
+      "fingerprint": "513445c22758e39f"
+    },
+    {
+      "package_name": "org.apache.tomcat.embed:tomcat-embed-core",
+      "package_version": "11.0.24",
+      "fixed_version": "11.0.25",
+      "ecosystem": "maven",
+      "manifest_file": "/scan/pom.xml",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-68525",
+      "cvss": 9,
+      "description": "Apache Tomcat's FORM authentication process has an Incorrect Authorization vulnerability",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-h3x4-894j-xpx5",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-tomcat",
+        "org.springframework.boot:spring-boot-starter-tomcat-runtime"
+      ],
+      "fingerprint": "3da2902922e6ffb5"
+    },
+    {
+      "package_name": "postcss",
+      "package_version": "7.0.39",
+      "fixed_version": "8.4.31",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2023-44270",
+      "cvss": 9,
+      "description": "PostCSS line return parsing error",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-7fh5-64p2-3v2j",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "resolve-url-loader"
+      ],
+      "fingerprint": "ab759ad86d90b6f6"
+    },
+    {
+      "package_name": "postcss",
+      "package_version": "7.0.39",
+      "fixed_version": "8.5.10",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-41305",
+      "cvss": 9,
+      "description": "PostCSS has XSS via Unescaped \u003c/style\u003e in its CSS Stringify Output",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-qx2v-qp2m-jg93",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "resolve-url-loader"
+      ],
+      "fingerprint": "1d57f5665668abd6"
+    },
+    {
+      "package_name": "postcss",
+      "package_version": "7.0.39",
+      "fixed_version": "8.5.12",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-45623",
+      "cvss": 9,
+      "description": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-6g55-p6wh-862q",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "resolve-url-loader"
+      ],
+      "fingerprint": "b207cd5c251ff3fa"
+    },
+    {
+      "package_name": "postcss",
+      "package_version": "7.0.39",
+      "fixed_version": "8.5.18",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-73646",
+      "cvss": 9,
+      "description": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-r28c-9q8g-f849",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "resolve-url-loader"
+      ],
+      "fingerprint": "89ee9a7e7054a9da"
+    },
+    {
+      "package_name": "qs",
+      "package_version": "6.16.0",
+      "fixed_version": "6.16.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-110816",
+      "cvss": 9,
+      "description": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-6pq8-jhm2-2vcw",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "express"
+      ],
+      "fingerprint": "a34346e223caaa16"
+    },
+    {
+      "package_name": "svgo",
+      "package_version": "1.3.2",
+      "fixed_version": "2.8.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-73650",
+      "cvss": 9,
+      "description": "SVGO removeScripts plugin leaves some executable scripts intact",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-2p49-hgcm-8545",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "@svgr/webpack",
+        "@svgr/plugin-svgo"
+      ],
+      "fingerprint": "c7514f371eff8099"
+    },
+    {
+      "package_name": "svgo",
+      "package_version": "1.3.2",
+      "fixed_version": "2.8.4",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-84369",
+      "cvss": 9,
+      "description": "SVGO: removeScripts incompletely sanitizes executable HTML in SVG foreignObject elements",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-4vpr-x523-8j87",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "@svgr/webpack",
+        "@svgr/plugin-svgo"
+      ],
+      "fingerprint": "91498978988595f1"
+    },
+    {
+      "package_name": "svgo",
+      "package_version": "1.3.2",
+      "fixed_version": "2.8.4",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-84370",
+      "cvss": 9,
+      "description": "SVGO: removeScripts allows executable links through namespace and control-character bypasses",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-w27v-7q3p-w38r",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "@svgr/webpack",
+        "@svgr/plugin-svgo"
+      ],
+      "fingerprint": "cbdcdb5d8c1cd97f"
+    },
+    {
+      "package_name": "terser",
+      "package_version": "5.51.2",
+      "fixed_version": "5.51.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-140012",
+      "cvss": 9,
+      "description": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-6jpm-p5cq-9q44",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "terser-webpack-plugin"
+      ],
+      "fingerprint": "76d7589b8b09a9a2"
+    },
+    {
+      "package_name": "tools.jackson.core:jackson-core",
+      "package_version": "3.1.5",
+      "fixed_version": "3.1.7",
+      "ecosystem": "maven",
+      "manifest_file": "/scan/pom.xml",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-89407",
+      "cvss": 9,
+      "description": " jackson-core: ReDoS: quadratic backtracking in NumberInput.PATTERN_FLOAT via looksLikeValidNumber()",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-p6pp-m3f8-5c89",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-jackson",
+        "org.springframework.boot:spring-boot-jackson",
+        "tools.jackson.core:jackson-databind"
+      ],
+      "fingerprint": "d123e7d866c2a31b"
+    },
+    {
+      "package_name": "tools.jackson.core:jackson-core",
+      "package_version": "3.1.5",
+      "fixed_version": "3.1.7",
+      "ecosystem": "maven",
+      "manifest_file": "/scan/pom.xml",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-89425",
+      "cvss": 9,
+      "description": "jackson-core: UTF8DataInputJsonParser._reportInvalidToken() missing maxErrorTokenLength limit -\u003e unbounded StringBuilder growth (DoS)",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-7hhh-6rmp-j9qf",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-jackson",
+        "org.springframework.boot:spring-boot-jackson",
+        "tools.jackson.core:jackson-databind"
+      ],
+      "fingerprint": "0ec4708a67b96f23"
+    },
+    {
+      "package_name": "tools.jackson.core:jackson-databind",
+      "package_version": "3.1.5",
+      "fixed_version": "3.1.6",
+      "ecosystem": "maven",
+      "manifest_file": "/scan/pom.xml",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-19032",
+      "cvss": 9,
+      "description": "jackson-databind: Path Deserialization Missing Scheme Allowlist for FileSystemProvider Resolution",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-wjgm-6hv5-3cvf",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-jackson",
+        "org.springframework.boot:spring-boot-jackson"
+      ],
+      "fingerprint": "f87edd906235a2e6"
+    },
+    {
+      "package_name": "tools.jackson.core:jackson-databind",
+      "package_version": "3.1.5",
+      "fixed_version": "3.1.6",
+      "ecosystem": "maven",
+      "manifest_file": "/scan/pom.xml",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-68497",
+      "cvss": 9,
+      "description": "jackson-databind: Duration XMLGregorianCalendar Unbounded Number Parse DoS",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-q4xh-88c3-wmh7",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-jackson",
+        "org.springframework.boot:spring-boot-jackson"
+      ],
+      "fingerprint": "cad198837fe5fd0b"
+    },
+    {
+      "package_name": "tools.jackson.core:jackson-databind",
+      "package_version": "3.1.5",
+      "fixed_version": "3.1.7",
+      "ecosystem": "maven",
+      "manifest_file": "/scan/pom.xml",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-91776",
+      "cvss": 9,
+      "description": "jackson-databind retains every unknown raw type ID ",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-wv8q-qhhj-9h54",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-jackson",
+        "org.springframework.boot:spring-boot-jackson"
+      ],
+      "fingerprint": "090179c44920e6c0"
+    },
+    {
+      "package_name": "tools.jackson.core:jackson-databind",
+      "package_version": "3.1.5",
+      "fixed_version": "3.1.7",
+      "ecosystem": "maven",
+      "manifest_file": "/scan/pom.xml",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-91777",
+      "cvss": 9,
+      "description": "jackson-databind quadratic forward-reference completion ",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-cxp5-3px4-pw24",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-jackson",
+        "org.springframework.boot:spring-boot-jackson"
+      ],
+      "fingerprint": "a722c9e9f4631b4a"
+    },
+    {
+      "package_name": "uuid",
+      "package_version": "8.3.2",
+      "fixed_version": "11.1.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-41907",
+      "cvss": 9,
+      "description": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-w5hq-g745-h8pq",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "sockjs"
+      ],
+      "fingerprint": "c6ebc2306d0c7d18"
+    },
+    {
+      "package_name": "webpack-dev-middleware",
+      "package_version": "5.3.4",
+      "fixed_version": "7.4.6",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-76844",
+      "cvss": 9,
+      "description": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-g84c-rxfj-3j2c",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server"
+      ],
+      "fingerprint": "3ca61b37cc15108e"
+    },
+    {
+      "package_name": "webpack-dev-server",
+      "package_version": "4.15.2",
+      "fixed_version": "5.2.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2025-30360",
+      "cvss": 9,
+      "description": "webpack-dev-server users' source code may be stolen when they access a malicious web site with non-Chromium based browser",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-9jgg-88mc-972h",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts"
+      ],
+      "fingerprint": "dee9210f5866e0b8"
+    },
+    {
+      "package_name": "webpack-dev-server",
+      "package_version": "4.15.2",
+      "fixed_version": "5.2.6",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-14620",
+      "cvss": 9,
+      "description": "webpack-dev-server vulnerable to cross-site request forgery via internal developer endpoints",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-f5vj-f2hx-8m93",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts"
+      ],
+      "fingerprint": "171ed8b85c99297b"
+    },
+    {
+      "package_name": "webpack-dev-server",
+      "package_version": "4.15.2",
+      "fixed_version": "5.2.6",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-14631",
+      "cvss": 9,
+      "description": "webpack-dev-server vulnerable to denial of service via a malformed Host or Origin header",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-m28w-2pqf-7qgj",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts"
+      ],
+      "fingerprint": "8895d146063818d8"
+    },
+    {
+      "package_name": "webpack-dev-server",
+      "package_version": "4.15.2",
+      "fixed_version": "5.2.5",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-9595",
+      "cvss": 9,
+      "description": "webpack-dev-server vulnerable to HMR WebSocket interception via permissive user proxies",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-mx8g-39q3-5c79",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts"
+      ],
+      "fingerprint": "52e93ae3a6eceaa5"
+    },
+    {
+      "package_name": "websocket-driver",
+      "package_version": "0.7.5",
+      "fixed_version": "0.8.2",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-140000",
+      "cvss": 9,
+      "description": "websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-j7r2-xppq-m353",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "sockjs"
+      ],
+      "fingerprint": "acd76459b795f96e"
+    },
+    {
+      "package_name": "websocket-driver",
+      "package_version": "0.7.5",
+      "fixed_version": "0.8.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-140001",
+      "cvss": 9,
+      "description": "websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-7487-9gcw-9w8w",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "sockjs"
+      ],
+      "fingerprint": "4148f16a4e4f0fcb"
+    },
+    {
+      "package_name": "websocket-driver",
+      "package_version": "0.7.5",
+      "fixed_version": "0.8.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-140002",
+      "cvss": 9,
+      "description": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-v674-7268-hvqh",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "sockjs"
+      ],
+      "fingerprint": "35bed3da2ea6f062"
+    },
+    {
+      "package_name": "websocket-driver",
+      "package_version": "0.7.5",
+      "fixed_version": "0.8.0",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-140003",
+      "cvss": 9,
+      "description": "websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-c4gv-fww2-jp3r",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "sockjs"
+      ],
+      "fingerprint": "2446a9327e4db311"
+    },
+    {
+      "package_name": "websocket-driver",
+      "package_version": "0.7.5",
+      "fixed_version": "0.8.0",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-140004",
+      "cvss": 9,
+      "description": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-v36f-rjg3-3v46",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "sockjs"
+      ],
+      "fingerprint": "f50bc2d3415a50e5"
+    },
+    {
+      "package_name": "websocket-driver",
+      "package_version": "0.7.5",
+      "fixed_version": "0.8.0",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-140005",
+      "cvss": 9,
+      "description": "websocket-driver: Denial of service triggered by client sending a single pong frame",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-9g4r-f5gq-qjrr",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "sockjs"
+      ],
+      "fingerprint": "2e7b0e92ec1ab98b"
+    },
+    {
+      "package_name": "websocket-driver",
+      "package_version": "0.7.5",
+      "fixed_version": "0.8.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-144302",
+      "cvss": 9,
+      "description": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-pgmr-8h6h-x8vv",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "sockjs"
+      ],
+      "fingerprint": "7f219452812f0346"
+    },
+    {
+      "package_name": "websocket-driver",
+      "package_version": "0.7.5",
+      "fixed_version": "0.8.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-144303",
+      "cvss": 9,
+      "description": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-mxfr-rg9v-vp3c",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "sockjs"
+      ],
+      "fingerprint": "f0bfa5313b1bc7a5"
+    },
+    {
+      "package_name": "ws",
+      "package_version": "8.22.0",
+      "fixed_version": "8.23.0",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-140009",
+      "cvss": 9,
+      "description": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server"
+      ],
+      "fingerprint": "ef488dc4ee889360"
+    },
+    {
+      "package_name": "ws",
+      "package_version": "7.5.13",
+      "fixed_version": "7.5.14",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "CRITICAL",
+      "cve": "CVE-2026-140009",
+      "cvss": 9,
+      "description": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "jest",
+        "@jest/core",
+        "jest-config",
+        "jest-environment-jsdom",
+        "jsdom"
+      ],
+      "fingerprint": "34ce0110ca38bea4"
+    },
+    {
+      "package_name": "cross-spawn",
+      "package_version": "7.0.6",
+      "fixed_version": "7.1.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-137197",
+      "cvss": 7.5,
+      "description": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "eslint"
+      ],
+      "fingerprint": "3fc64ab3251826bc"
+    },
+    {
+      "package_name": "fast-uri",
+      "package_version": "3.1.8",
+      "fixed_version": "3.1.9",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-110095",
+      "cvss": 7.5,
+      "description": "fast-uri vulnerable to improper path equivalence in relative reference normalization",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-xhq7-xmqj-769h",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "@pmmmwh/react-refresh-webpack-plugin",
+        "schema-utils",
+        "ajv"
+      ],
+      "fingerprint": "cfa1d2f5d77fc6df"
+    },
+    {
+      "package_name": "fast-uri",
+      "package_version": "3.1.8",
+      "fixed_version": "3.1.9",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-110180",
+      "cvss": 7.5,
+      "description": "fast-uri vulnerable to host confusion via unchecked WHATWG host canonicalization",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-wjr9-j795-jxcr",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "@pmmmwh/react-refresh-webpack-plugin",
+        "schema-utils",
+        "ajv"
+      ],
+      "fingerprint": "bda6b972b4ef03eb"
+    },
+    {
+      "package_name": "fast-uri",
+      "package_version": "3.1.8",
+      "fixed_version": "3.1.9",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-110725",
+      "cvss": 7.5,
+      "description": "fast-uri vulnerable to scheme injection via an unescaped first-segment colon in suffix references",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-333x-w4r6-6crp",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "@pmmmwh/react-refresh-webpack-plugin",
+        "schema-utils",
+        "ajv"
+      ],
+      "fingerprint": "6d4b4de027c6ad04"
+    },
+    {
+      "package_name": "follow-redirects",
+      "package_version": "1.16.1",
+      "fixed_version": "1.16.2",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-116689",
+      "cvss": 7.5,
+      "description": "follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom credentials can follow redirects",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-mrwp-f3q8-3g9p",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "axios"
+      ],
+      "fingerprint": "3bd7d06b2020263c"
+    },
+    {
+      "package_name": "http-proxy-middleware",
+      "package_version": "4.2.0",
+      "fixed_version": "4.2.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-140103",
+      "cvss": 7.5,
+      "description": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-vp89-2qrg-8fwc",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": true,
+      "fingerprint": "229daeafd178ed90"
+    },
+    {
+      "package_name": "http-proxy-middleware",
+      "package_version": "2.0.10",
+      "fixed_version": "2.0.11",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-140103",
+      "cvss": 7.5,
+      "description": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-vp89-2qrg-8fwc",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server"
+      ],
+      "fingerprint": "5b9a61fea58d1446"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118774",
+      "cvss": 7.5,
+      "description": "Forge: Certificate signature verified with the issuer's RSA signature scheme",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-9wg5-mj3p-v49q",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "815dfdef3f3338db"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118775",
+      "cvss": 7.5,
+      "description": "Forge: ASN.1 OID first arc truncation in asn1.oidToDer",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-4642-5mcj-2rqw",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "41dae54308c7290b"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118776",
+      "cvss": 7.5,
+      "description": "Forge: Incomplete PKCS#7 padding validation in AES/DES CBC and ECB decryption",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-2vgq-wchc-25w7",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "8f0dcb02a412bcdc"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118777",
+      "cvss": 7.5,
+      "description": "Forge: Prototype Pollution in forge.http cookie handling via a malicious Set-Cookie",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-6wvx-3r32-xmcg",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "db334d8ed5adc932"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118778",
+      "cvss": 7.5,
+      "description": "Forge: TLS client crash when the server sends no certificate",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-525v-9gp9-w22h",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "b914600d1f6ba925"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118780",
+      "cvss": 7.5,
+      "description": "Forge: verifyCertificateChain() removes trusted CA certificates with the same subject from the CA store",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-4487-j8r4-4g2f",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "fdf21231629e8d2f"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-119186",
+      "cvss": 7.5,
+      "description": "Forge: AES-GCM authentication bypass via unvalidated tagLength option",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-5cwg-6vw7-rj6p",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "b23629b7a844a803"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-119189",
+      "cvss": 7.5,
+      "description": "Forge: X.509 pathLenConstraint not enforced by verifyCertificateChain() for CA certificates without keyUsage",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-h46v-rmh6-fq4f",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "c6589c316f8e07cf"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-119190",
+      "cvss": 7.5,
+      "description": "Forge: X.509 basicConstraints bypass in verifyCertificateChain() via deprecated extension OIDs 2.5.29.10 and 2.5.29.13",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-5x38-2vff-x55p",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "d7246684bc740471"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-125332",
+      "cvss": 7.5,
+      "description": "Forge: TLS client crash on an unsupported ServerHello compression method",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-w4xr-hqv8-ch44",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "5726604326531263"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-125333",
+      "cvss": 7.5,
+      "description": "Forge: ReDoS in forge.http response header and cookie trimming",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-6cv4-p8m7-4r25",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "3d632c773a31cfea"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-125334",
+      "cvss": 7.5,
+      "description": "Forge: TLS client crash on a handshake record received without a session",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-j8rw-jp99-435v",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "386245ac91cb63f6"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-125335",
+      "cvss": 7.5,
+      "description": "Forge: Ed25519 signature verification accepts small-order public keys",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-6889-vf6x-f3g5",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "c702c6dbc2b7873b"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.4",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-140099",
+      "cvss": 7.5,
+      "description": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-w73w-hhm4-q25p",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "f8e03d3fa673b87d"
+    },
+    {
+      "package_name": "postcss-selector-parser",
+      "package_version": "6.1.4",
+      "fixed_version": "6.1.5",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-104844",
+      "cvss": 7.5,
+      "description": "PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-rj75-hqrm-r3gf",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "tailwindcss"
+      ],
+      "fingerprint": "296e54a963f64ccc"
+    },
+    {
+      "package_name": "serialize-javascript",
+      "package_version": "6.0.2",
+      "fixed_version": "7.0.5",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-34043",
+      "cvss": 7.5,
+      "description": "Serialize JavaScript has CPU Exhaustion Denial of Service via crafted array-like objects",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-qj8w-gfj5-8c6v",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "css-minimizer-webpack-plugin"
+      ],
+      "fingerprint": "27edb7445a709752"
+    },
+    {
+      "package_name": "serialize-javascript",
+      "package_version": "6.0.2",
+      "fixed_version": "7.0.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "GHSA-5c6j-r48x-rmvq",
+      "cvss": 7.5,
+      "description": "Serialize JavaScript is Vulnerable to RCE via RegExp.flags and Date.prototype.toISOString()",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-5c6j-r48x-rmvq",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "css-minimizer-webpack-plugin"
+      ],
+      "fingerprint": "42fc951f71086545"
+    },
+    {
+      "package_name": "serialize-javascript",
+      "package_version": "4.0.0",
+      "fixed_version": "7.0.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "GHSA-5c6j-r48x-rmvq",
+      "cvss": 7.5,
+      "description": "Serialize JavaScript is Vulnerable to RCE via RegExp.flags and Date.prototype.toISOString()",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-5c6j-r48x-rmvq",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "workbox-webpack-plugin",
+        "workbox-build",
+        "rollup-plugin-terser"
+      ],
+      "fingerprint": "791e4743ca2793f5"
+    },
+    {
+      "package_name": "tools.jackson.core:jackson-databind",
+      "package_version": "3.1.5",
+      "fixed_version": "3.1.6",
+      "ecosystem": "maven",
+      "manifest_file": "/scan/pom.xml",
+      "severity": "HIGH",
+      "cve": "CVE-2026-83557",
+      "cvss": 7.5,
+      "description": "jackson-databind: Comparable missing from DefaultBaseTypeLimitingValidator's unsafe base types (incomplete PolymorphicTypeValidator denylist)",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-gx83-3vf8-gh7j",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-jackson",
+        "org.springframework.boot:spring-boot-jackson"
+      ],
+      "fingerprint": "7510f06586085bfe"
+    },
+    {
+      "package_name": "underscore",
+      "package_version": "1.13.6",
+      "fixed_version": "1.13.8",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-27601",
+      "cvss": 7.5,
+      "description": "Underscore has unlimited recursion in _.flatten and _.isEqual, potential for DoS attack",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-qpx9-hpmf-5gmw",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "bfj",
+        "jsonpath"
+      ],
+      "fingerprint": "d5d1ffb3b855c91d"
+    },
+    {
+      "package_name": "webpack-dev-server",
+      "package_version": "4.15.2",
+      "fixed_version": "5.2.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2025-30359",
+      "cvss": 7.5,
+      "description": "webpack-dev-server users' source code may be stolen when they access a malicious web site",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-4v9v-hfq4-rm2v",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts"
+      ],
+      "fingerprint": "30868a5d1389dc18"
+    },
+    {
+      "package_name": "webpack-dev-server",
+      "package_version": "4.15.2",
+      "fixed_version": "5.2.4",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-6402",
+      "cvss": 7.5,
+      "description": "webpack-dev-server vulnerable to cross-origin source code exposure on non-HTTPS origins",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-79cf-xcqc-c78w",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts"
+      ],
+      "fingerprint": "45e195099bdbe23c"
+    },
+    {
+      "package_name": "cross-spawn",
+      "package_version": "7.0.6",
+      "fixed_version": "7.1.0",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-137198",
+      "cvss": 0,
+      "description": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "eslint"
+      ],
+      "fingerprint": "1d3dd37c1389e5b3"
+    },
+    {
+      "package_name": "cross-spawn",
+      "package_version": "7.0.6",
+      "fixed_version": "7.1.0",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-137199",
+      "cvss": 0,
+      "description": "cross-spawn: Command injection on Windows when spawning batch files",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "eslint"
+      ],
+      "fingerprint": "95526fe5ac5bacfe"
+    },
+    {
+      "package_name": "glob",
+      "package_version": "7.2.3",
+      "fixed_version": "14.0.6",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-144291",
+      "cvss": 0,
+      "description": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "react-dev-utils",
+        "fork-ts-checker-webpack-plugin"
+      ],
+      "fingerprint": "c27036f970d1fd75"
+    },
+    {
+      "package_name": "postcss",
+      "package_version": "7.0.39",
+      "fixed_version": "8.5.23",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-69153",
+      "cvss": 0,
+      "description": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-fxqj-rqcc-2cmp",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "resolve-url-loader"
+      ],
+      "fingerprint": "5a58e2fb5f293067"
+    },
+    {
+      "package_name": "serialize-javascript",
+      "package_version": "6.0.2",
+      "fixed_version": "7.1.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-115754",
+      "cvss": 0,
+      "description": "Serialize JavaScript: Cross-site scripting (XSS) via unescaped \u003c/script at the end of a serialized function body",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-m5mm-p8h7-m29v",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "css-minimizer-webpack-plugin"
+      ],
+      "fingerprint": "f13aa3c9615e9b68"
+    },
+    {
+      "package_name": "serialize-javascript",
+      "package_version": "4.0.0",
+      "fixed_version": "7.1.3",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "HIGH",
+      "cve": "CVE-2026-115754",
+      "cvss": 0,
+      "description": "Serialize JavaScript: Cross-site scripting (XSS) via unescaped \u003c/script at the end of a serialized function body",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-m5mm-p8h7-m29v",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "workbox-webpack-plugin",
+        "workbox-build",
+        "rollup-plugin-terser"
+      ],
+      "fingerprint": "c345a2b9a9c67cec"
+    },
+    {
+      "package_name": "@tootallnate/once",
+      "package_version": "1.1.2",
+      "fixed_version": "2.0.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "MEDIUM",
+      "cve": "CVE-2026-3449",
+      "cvss": 5,
+      "description": "@tootallnate/once vulnerable to Incorrect Control Flow Scoping",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-vpq2-c234-7xj6",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "jest",
+        "@jest/core",
+        "jest-config",
+        "jest-environment-jsdom",
+        "jsdom",
+        "http-proxy-agent"
+      ],
+      "fingerprint": "495bc2456e50fb6b"
+    },
+    {
+      "package_name": "node-forge",
+      "package_version": "1.4.0",
+      "fixed_version": "1.4.1",
+      "ecosystem": "npm",
+      "manifest_file": "/scan/frontend/package-lock.json",
+      "severity": "MEDIUM",
+      "cve": "CVE-2026-118781",
+      "cvss": 5,
+      "description": "Forge: Denial of Service via infinite loop in BigInteger.modInverse() with negative input (incomplete fix of CVE-2026-33891)",
+      "advisory_url": "https://osv.dev/vulnerability/GHSA-h6cr-wjv9-3cpp",
+      "owasp": "A03:2025 - Software Supply Chain Failures",
+      "direct": false,
+      "dependency_path": [
+        "react-scripts",
+        "webpack-dev-server",
+        "selfsigned"
+      ],
+      "fingerprint": "f69fc6746f01dee2"
+    }
+  ],
+  "leak_findings": [
+    {
+      "type": "Hardcoded Password",
+      "file": "/scan/scripts/quality/validar-dados-iniciais.mjs",
+      "line": 22,
+      "column": 106,
+      "match": " pa***********************",
+      "rule_id": "LEAK-120",
+      "severity": "HIGH",
+      "description": "Hardcoded password detected. Should be stored in a secrets manager.",
+      "fingerprint": "c6e9fc3cdce0a528"
+    },
+    {
+      "type": "Hardcoded Password",
+      "file": "/scan/src/test/java/pt/upt/studymatch/studymatchbackend/controller/StudentRegistrationApiTest.java",
+      "line": 41,
+      "column": 32,
+      "match": " PA*************************************",
+      "rule_id": "LEAK-120",
+      "severity": "LOW",
+      "description": "[test file] Hardcoded password detected. Should be stored in a secrets manager. — test/fixture path; likely an intentional fixture, downgraded to LOW.",
+      "fingerprint": "87192fdad571685b"
+    }
+  ]
+}

@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DrogonSec Security Report</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; }
+  .header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 2rem; border-bottom: 1px solid #334155; }
+  .header h1 { font-size: 2rem; color: #38bdf8; margin-bottom: 0.5rem; }
+  .header p { color: #94a3b8; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 2rem 0; }
+  .stat-card { background: #1e293b; border: 1px solid #334155; border-radius: 0.5rem; padding: 1.5rem; text-align: center; }
+  .stat-card .number { font-size: 2.5rem; font-weight: bold; }
+  .stat-card .label { color: #94a3b8; font-size: 0.875rem; margin-top: 0.25rem; }
+  .critical { color: #dc2626; } .high { color: #ea580c; } .medium { color: #ca8a04; }
+  .low { color: #2563eb; } .info { color: #6b7280; }
+  .section { margin: 2rem 0; }
+  .section h2 { color: #38bdf8; font-size: 1.25rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #334155; }
+  .finding { background: #1e293b; border: 1px solid #334155; border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 1rem; }
+  .finding-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .finding-title { font-weight: 600; font-size: 1.1rem; }
+  .badge { padding: 0.25rem 0.75rem; border-radius: 9999px; color: white; font-size: 0.75rem; font-weight: 600; }
+  .finding-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+  .meta-item { font-size: 0.875rem; color: #94a3b8; }
+  .meta-item strong { color: #e2e8f0; }
+  .code-block { background: #0f172a; border: 1px solid #334155; border-radius: 0.375rem; padding: 1rem; font-family: 'Courier New', monospace; font-size: 0.8rem; overflow-x: auto; white-space: pre; margin: 0.75rem 0; }
+  .remediation { background: #064e3b; border: 1px solid #065f46; border-radius: 0.375rem; padding: 1rem; margin-top: 0.75rem; font-size: 0.875rem; }
+  .remediation::before { content: "✓ Fix: "; font-weight: bold; color: #34d399; }
+  .ai-remediation { background: #1e1b4b; border: 1px solid #4338ca; border-radius: 0.375rem; padding: 1rem; margin-top: 0.75rem; font-size: 0.875rem; }
+  .ai-remediation strong { color: #818cf8; }
+  .ai-remediation p { margin: 0.5rem 0 0; color: #c7d2fe; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div style="max-width:1200px;margin:0 auto">
+    <h1>🛡️ DrogonSec Security Report</h1>
+    <p>Target: /scan | Scanned: 2026-12-06 18:55:05 | Duration: 4.793s</p>
+  </div>
+</div>
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="number">101</div><div class="label">Total Findings</div></div>
+    <div class="stat-card"><div class="number critical">47</div><div class="label">Critical</div></div>
+    <div class="stat-card"><div class="number high">37</div><div class="label">High</div></div>
+    <div class="stat-card"><div class="number medium">2</div><div class="label">Medium</div></div>
+    <div class="stat-card"><div class="number low">15</div><div class="label">Low</div></div>
+    <div class="stat-card"><div class="number">157</div><div class="label">Files Scanned</div></div>
+  </div><div class="section"><h2>🔍 SAST Findings (15)</h2>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">Hardcoded API key or secret</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/scripts/quality/validar-dados-iniciais.mjs:22</div>
+    <div class="meta-item"><strong>Rule:</strong> JS-004</div>
+    <div class="meta-item"><strong>OWASP:</strong> A04:2025 - Cryptographic Failures</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-259 | CVSS: 8.0</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Hardcoded secrets in JavaScript/TypeScript source code are exposed to all users who can access the source (especially frontend code).</p>
+  <div class="remediation">Use environment variables (process.env.API_KEY). For frontend, use a backend proxy to hide credentials from clients.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Hardcoded password or secret</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/src/test/java/pt/upt/studymatch/studymatchbackend/config/CorsPolicyIntegrationTest.java:43</div>
+    <div class="meta-item"><strong>Rule:</strong> JAVA-003</div>
+    <div class="meta-item"><strong>OWASP:</strong> A04:2025 - Cryptographic Failures</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-259 | CVSS: 8.0</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">[test file] Credentials hardcoded in Java source code are easily discovered and cannot be rotated without a code deployment. — test/fixture path; downgraded to LOW.</p>
+  <div class="remediation">Use environment variables or a secrets manager. Spring Boot: @Value(&#34;${app.secret}&#34;) or Spring Cloud Vault.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Hardcoded password or secret</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/src/test/java/pt/upt/studymatch/studymatchbackend/controller/StudentRegistrationApiTest.java:41</div>
+    <div class="meta-item"><strong>Rule:</strong> JAVA-003</div>
+    <div class="meta-item"><strong>OWASP:</strong> A04:2025 - Cryptographic Failures</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-259 | CVSS: 8.0</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">[test file] Credentials hardcoded in Java source code are easily discovered and cannot be rotated without a code deployment. — test/fixture path; downgraded to LOW.</p>
+  <div class="remediation">Use environment variables or a secrets manager. Spring Boot: @Value(&#34;${app.secret}&#34;) or Spring Cloud Vault.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Unhandled promise rejection</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/frontend/src/pages/GroupResults.jsx:18</div>
+    <div class="meta-item"><strong>Rule:</strong> JS-014</div>
+    <div class="meta-item"><strong>OWASP:</strong> A10:2025 - Mishandling of Exceptional Conditions</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-390 | CVSS: 3.7</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.</p>
+  <div class="remediation">Always add .catch() to promise chains. Use async/await with try/catch. Register process.on(&#39;unhandledRejection&#39;) as a safety net.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Unhandled promise rejection</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/frontend/src/pages/GroupResults.jsx:48</div>
+    <div class="meta-item"><strong>Rule:</strong> JS-014</div>
+    <div class="meta-item"><strong>OWASP:</strong> A10:2025 - Mishandling of Exceptional Conditions</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-390 | CVSS: 3.7</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.</p>
+  <div class="remediation">Always add .catch() to promise chains. Use async/await with try/catch. Register process.on(&#39;unhandledRejection&#39;) as a safety net.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Unhandled promise rejection</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/frontend/src/pages/GroupResults.jsx:62</div>
+    <div class="meta-item"><strong>Rule:</strong> JS-014</div>
+    <div class="meta-item"><strong>OWASP:</strong> A10:2025 - Mishandling of Exceptional Conditions</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-390 | CVSS: 3.7</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.</p>
+  <div class="remediation">Always add .catch() to promise chains. Use async/await with try/catch. Register process.on(&#39;unhandledRejection&#39;) as a safety net.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Unhandled promise rejection</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/frontend/src/pages/GroupingContexts.jsx:26</div>
+    <div class="meta-item"><strong>Rule:</strong> JS-014</div>
+    <div class="meta-item"><strong>OWASP:</strong> A10:2025 - Mishandling of Exceptional Conditions</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-390 | CVSS: 3.7</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.</p>
+  <div class="remediation">Always add .catch() to promise chains. Use async/await with try/catch. Register process.on(&#39;unhandledRejection&#39;) as a safety net.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Unhandled promise rejection</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/frontend/src/pages/StudentList.js:17</div>
+    <div class="meta-item"><strong>Rule:</strong> JS-014</div>
+    <div class="meta-item"><strong>OWASP:</strong> A10:2025 - Mishandling of Exceptional Conditions</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-390 | CVSS: 3.7</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.</p>
+  <div class="remediation">Always add .catch() to promise chains. Use async/await with try/catch. Register process.on(&#39;unhandledRejection&#39;) as a safety net.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Unhandled promise rejection</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/frontend/src/pages/StudentList.js:27</div>
+    <div class="meta-item"><strong>Rule:</strong> JS-014</div>
+    <div class="meta-item"><strong>OWASP:</strong> A10:2025 - Mishandling of Exceptional Conditions</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-390 | CVSS: 3.7</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.</p>
+  <div class="remediation">Always add .catch() to promise chains. Use async/await with try/catch. Register process.on(&#39;unhandledRejection&#39;) as a safety net.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Unhandled promise rejection</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/frontend/src/pages/StudentProfile.js:24</div>
+    <div class="meta-item"><strong>Rule:</strong> JS-014</div>
+    <div class="meta-item"><strong>OWASP:</strong> A10:2025 - Mishandling of Exceptional Conditions</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-390 | CVSS: 3.7</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.</p>
+  <div class="remediation">Always add .catch() to promise chains. Use async/await with try/catch. Register process.on(&#39;unhandledRejection&#39;) as a safety net.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Unhandled promise rejection</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/frontend/src/pages/StudentProfile.js:31</div>
+    <div class="meta-item"><strong>Rule:</strong> JS-014</div>
+    <div class="meta-item"><strong>OWASP:</strong> A10:2025 - Mishandling of Exceptional Conditions</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-390 | CVSS: 3.7</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.</p>
+  <div class="remediation">Always add .catch() to promise chains. Use async/await with try/catch. Register process.on(&#39;unhandledRejection&#39;) as a safety net.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Unhandled promise rejection</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/frontend/src/reportWebVitals.js:3</div>
+    <div class="meta-item"><strong>Rule:</strong> JS-014</div>
+    <div class="meta-item"><strong>OWASP:</strong> A10:2025 - Mishandling of Exceptional Conditions</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-390 | CVSS: 3.7</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors.</p>
+  <div class="remediation">Always add .catch() to promise chains. Use async/await with try/catch. Register process.on(&#39;unhandledRejection&#39;) as a safety net.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Missing Content Security Policy (CSP)</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/docs/phase3/evidence/security-after/zap-report.html:2</div>
+    <div class="meta-item"><strong>Rule:</strong> HTML-002</div>
+    <div class="meta-item"><strong>OWASP:</strong> A02:2025 - Security Misconfiguration</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-693 | CVSS: 3.1</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">This HTML document defines no Content-Security-Policy, so it relies entirely on other XSS defenses.</p>
+  <div class="remediation">Add a CSP via meta tag (&lt;meta http-equiv=&#34;Content-Security-Policy&#34; ...&gt;) or an HTTP response header.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Missing Content Security Policy (CSP)</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/docs/phase3/evidence/security-before/zap-report.html:2</div>
+    <div class="meta-item"><strong>Rule:</strong> HTML-002</div>
+    <div class="meta-item"><strong>OWASP:</strong> A02:2025 - Security Misconfiguration</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-693 | CVSS: 3.1</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">This HTML document defines no Content-Security-Policy, so it relies entirely on other XSS defenses.</p>
+  <div class="remediation">Add a CSP via meta tag (&lt;meta http-equiv=&#34;Content-Security-Policy&#34; ...&gt;) or an HTTP response header.</div>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Missing Content Security Policy (CSP)</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/frontend/public/index.html:2</div>
+    <div class="meta-item"><strong>Rule:</strong> HTML-002</div>
+    <div class="meta-item"><strong>OWASP:</strong> A02:2025 - Security Misconfiguration</div>
+    <div class="meta-item"><strong>CWE:</strong> CWE-693 | CVSS: 3.1</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">This HTML document defines no Content-Security-Policy, so it relies entirely on other XSS defenses.</p>
+  <div class="remediation">Add a CSP via meta tag (&lt;meta http-equiv=&#34;Content-Security-Policy&#34; ...&gt;) or an HTTP response header.</div>
+  
+</div></div><div class="section"><h2>🔑 Leak Findings (2)</h2>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">Hardcoded Password</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/scripts/quality/validar-dados-iniciais.mjs:22</div>
+    <div class="meta-item"><strong>Rule:</strong> LEAK-120</div>
+    <div class="meta-item"><strong>Match:</strong> <code style="color:#f87171"> pa***********************</code></div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Hardcoded password detected. Should be stored in a secrets manager.</p>
+  
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#2563eb">LOW</span><span class="finding-title">Hardcoded Password</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>File:</strong> /scan/src/test/java/pt/upt/studymatch/studymatchbackend/controller/StudentRegistrationApiTest.java:41</div>
+    <div class="meta-item"><strong>Rule:</strong> LEAK-120</div>
+    <div class="meta-item"><strong>Match:</strong> <code style="color:#f87171"> PA*************************************</code></div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">[test file] Hardcoded password detected. Should be stored in a secrets manager. — test/fixture path; likely an intentional fixture, downgraded to LOW.</p>
+  
+</div></div><div class="section"><h2>📦 SCA Findings (84)</h2>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">body-parser 1.20.8</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-111181 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.20.9</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body</p>
+  <div class="remediation">Upgrade to version 1.20.9 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-111181</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">fast-uri 3.1.8</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-110306 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 3.1.9</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">fast-uri vulnerable to URI scheme spoofing via percent-encoded scheme decoding</p>
+  <div class="remediation">Upgrade to version 3.1.9 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-w74x-v6f9-j3xg" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-110306</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">http-proxy-middleware 4.2.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140102 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 4.2.2</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)</p>
+  <div class="remediation">Upgrade to version 4.2.2 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-hvp5-3mrg-q5hg" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140102</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">http-proxy-middleware 2.0.10</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140102 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 2.0.12</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)</p>
+  <div class="remediation">Upgrade to version 2.0.12 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-hvp5-3mrg-q5hg" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140102</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-118779 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: Regular expression denial of service in PEM decoding (pem.decode)</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-7wch-p9px-956x" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-118779</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-118782 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: PKCS#12 MAC forgery and constant-key PBE via zero iteration count</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-jc66-7q78-782g" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-118782</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-119187 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: Denial of service in TLS record processing via call stack exhaustion</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-hqq3-7jhf-c5jx" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-119187</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-119188 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: Denial of service in TLS record processing via a record interleaved with a fragmented handshake message</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-8hrf-8g6f-7xwp" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-119188</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-119191 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-rhr8-3pm8-cq29" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-119191</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-119192 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: RSA PKCS#1 v1.5 signature forgery via non-canonical DigestInfo encoding</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-6qrw-m8cv-hcxf" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-119192</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-85393 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-2g46-22mc-6gwp" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-85393</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">nth-check 1.0.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2021-3803 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 2.0.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Inefficient Regular Expression Complexity in nth-check</p>
+  <div class="remediation">Upgrade to version 2.0.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-rp65-9cf3-cjxr" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2021-3803</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">org.apache.tomcat.embed:tomcat-embed-core 11.0.24</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-65182 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/pom.xml</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 11.0.25</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> maven</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Apache Tomcat has an Improper Access Control, Incorrect Authorization vulnerability</p>
+  <div class="remediation">Upgrade to version 11.0.25 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-gcx9-497g-6cp6" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-65182</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">org.apache.tomcat.embed:tomcat-embed-core 11.0.24</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-65637 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/pom.xml</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 11.0.25</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> maven</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Apache Tomcat - HTTP/2 no-authority bypass of strict SNI validation</p>
+  <div class="remediation">Upgrade to version 11.0.25 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-f525-44xv-f2qj" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-65637</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">org.apache.tomcat.embed:tomcat-embed-core 11.0.24</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-65905 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/pom.xml</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 11.0.25</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> maven</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Apache Tomcat&#39;s DIGEST authenticator has an Authentication Bypass by Capture-replay vulnerability</p>
+  <div class="remediation">Upgrade to version 11.0.25 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-9xv2-5v5q-p794" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-65905</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">org.apache.tomcat.embed:tomcat-embed-core 11.0.24</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-68525 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/pom.xml</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 11.0.25</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> maven</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Apache Tomcat&#39;s FORM authentication process has an Incorrect Authorization vulnerability</p>
+  <div class="remediation">Upgrade to version 11.0.25 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-h3x4-894j-xpx5" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-68525</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">postcss 7.0.39</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2023-44270 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 8.4.31</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">PostCSS line return parsing error</p>
+  <div class="remediation">Upgrade to version 8.4.31 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-7fh5-64p2-3v2j" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2023-44270</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">postcss 7.0.39</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-41305 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 8.5.10</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">PostCSS has XSS via Unescaped &lt;/style&gt; in its CSS Stringify Output</p>
+  <div class="remediation">Upgrade to version 8.5.10 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-qx2v-qp2m-jg93" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-41305</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">postcss 7.0.39</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-45623 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 8.5.12</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments</p>
+  <div class="remediation">Upgrade to version 8.5.12 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-6g55-p6wh-862q" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-45623</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">postcss 7.0.39</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-73646 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 8.5.18</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure</p>
+  <div class="remediation">Upgrade to version 8.5.18 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-r28c-9q8g-f849" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-73646</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">qs 6.16.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-110816 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 6.16.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">qs : qs.stringify with arrayFormat &#39;comma&#39; throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)</p>
+  <div class="remediation">Upgrade to version 6.16.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-6pq8-jhm2-2vcw" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-110816</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">svgo 1.3.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-73650 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 2.8.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">SVGO removeScripts plugin leaves some executable scripts intact</p>
+  <div class="remediation">Upgrade to version 2.8.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-2p49-hgcm-8545" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-73650</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">svgo 1.3.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-84369 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 2.8.4</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">SVGO: removeScripts incompletely sanitizes executable HTML in SVG foreignObject elements</p>
+  <div class="remediation">Upgrade to version 2.8.4 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-4vpr-x523-8j87" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-84369</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">svgo 1.3.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-84370 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 2.8.4</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">SVGO: removeScripts allows executable links through namespace and control-character bypasses</p>
+  <div class="remediation">Upgrade to version 2.8.4 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-w27v-7q3p-w38r" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-84370</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">terser 5.51.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140012 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 5.51.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Terser: Input sourcemap sourcesContent leaks, revealing input source code</p>
+  <div class="remediation">Upgrade to version 5.51.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-6jpm-p5cq-9q44" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140012</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">tools.jackson.core:jackson-core 3.1.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-89407 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/pom.xml</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 3.1.7</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> maven</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem"> jackson-core: ReDoS: quadratic backtracking in NumberInput.PATTERN_FLOAT via looksLikeValidNumber()</p>
+  <div class="remediation">Upgrade to version 3.1.7 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-p6pp-m3f8-5c89" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-89407</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">tools.jackson.core:jackson-core 3.1.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-89425 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/pom.xml</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 3.1.7</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> maven</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">jackson-core: UTF8DataInputJsonParser._reportInvalidToken() missing maxErrorTokenLength limit -&gt; unbounded StringBuilder growth (DoS)</p>
+  <div class="remediation">Upgrade to version 3.1.7 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-7hhh-6rmp-j9qf" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-89425</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">tools.jackson.core:jackson-databind 3.1.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-19032 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/pom.xml</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 3.1.6</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> maven</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">jackson-databind: Path Deserialization Missing Scheme Allowlist for FileSystemProvider Resolution</p>
+  <div class="remediation">Upgrade to version 3.1.6 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-wjgm-6hv5-3cvf" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-19032</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">tools.jackson.core:jackson-databind 3.1.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-68497 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/pom.xml</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 3.1.6</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> maven</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">jackson-databind: Duration XMLGregorianCalendar Unbounded Number Parse DoS</p>
+  <div class="remediation">Upgrade to version 3.1.6 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-q4xh-88c3-wmh7" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-68497</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">tools.jackson.core:jackson-databind 3.1.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-91776 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/pom.xml</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 3.1.7</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> maven</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">jackson-databind retains every unknown raw type ID </p>
+  <div class="remediation">Upgrade to version 3.1.7 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-wv8q-qhhj-9h54" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-91776</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">tools.jackson.core:jackson-databind 3.1.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-91777 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/pom.xml</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 3.1.7</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> maven</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">jackson-databind quadratic forward-reference completion </p>
+  <div class="remediation">Upgrade to version 3.1.7 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-cxp5-3px4-pw24" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-91777</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">uuid 8.3.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-41907 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 11.1.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided</p>
+  <div class="remediation">Upgrade to version 11.1.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-w5hq-g745-h8pq" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-41907</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">webpack-dev-middleware 5.3.4</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-76844 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 7.4.6</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath</p>
+  <div class="remediation">Upgrade to version 7.4.6 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-g84c-rxfj-3j2c" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-76844</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">webpack-dev-server 4.15.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2025-30360 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 5.2.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">webpack-dev-server users&#39; source code may be stolen when they access a malicious web site with non-Chromium based browser</p>
+  <div class="remediation">Upgrade to version 5.2.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-9jgg-88mc-972h" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2025-30360</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">webpack-dev-server 4.15.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-14620 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 5.2.6</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">webpack-dev-server vulnerable to cross-site request forgery via internal developer endpoints</p>
+  <div class="remediation">Upgrade to version 5.2.6 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-f5vj-f2hx-8m93" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-14620</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">webpack-dev-server 4.15.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-14631 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 5.2.6</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">webpack-dev-server vulnerable to denial of service via a malformed Host or Origin header</p>
+  <div class="remediation">Upgrade to version 5.2.6 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-m28w-2pqf-7qgj" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-14631</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">webpack-dev-server 4.15.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-9595 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 5.2.5</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">webpack-dev-server vulnerable to HMR WebSocket interception via permissive user proxies</p>
+  <div class="remediation">Upgrade to version 5.2.5 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-mx8g-39q3-5c79" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-9595</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">websocket-driver 0.7.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140000 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 0.8.2</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads</p>
+  <div class="remediation">Upgrade to version 0.8.2 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-j7r2-xppq-m353" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140000</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">websocket-driver 0.7.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140001 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 0.8.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames</p>
+  <div class="remediation">Upgrade to version 0.8.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-7487-9gcw-9w8w" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140001</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">websocket-driver 0.7.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140002 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 0.8.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed</p>
+  <div class="remediation">Upgrade to version 0.8.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-v674-7268-hvqh" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140002</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">websocket-driver 0.7.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140003 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 0.8.0</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header</p>
+  <div class="remediation">Upgrade to version 0.8.0 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-c4gv-fww2-jp3r" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140003</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">websocket-driver 0.7.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140004 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 0.8.0</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">websocket-driver: Message corruption and denial of service triggered by crafted client message</p>
+  <div class="remediation">Upgrade to version 0.8.0 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-v36f-rjg3-3v46" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140004</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">websocket-driver 0.7.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140005 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 0.8.0</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">websocket-driver: Denial of service triggered by client sending a single pong frame</p>
+  <div class="remediation">Upgrade to version 0.8.0 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-9g4r-f5gq-qjrr" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140005</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">websocket-driver 0.7.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-144302 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 0.8.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame</p>
+  <div class="remediation">Upgrade to version 0.8.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-pgmr-8h6h-x8vv" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-144302</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">websocket-driver 0.7.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-144303 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 0.8.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers</p>
+  <div class="remediation">Upgrade to version 0.8.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-mxfr-rg9v-vp3c" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-144303</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">ws 8.22.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140009 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 8.23.0</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">ws: Memory exhaustion DoS via unbounded automatic pong responses</p>
+  <div class="remediation">Upgrade to version 8.23.0 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140009</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#dc2626">CRITICAL</span><span class="finding-title">ws 7.5.13</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140009 | CVSS: 9.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 7.5.14</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">ws: Memory exhaustion DoS via unbounded automatic pong responses</p>
+  <div class="remediation">Upgrade to version 7.5.14 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140009</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">cross-spawn 7.0.6</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-137197 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 7.1.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">cross-spawn: Command injection on Windows when the command is not a plain program name or path</p>
+  <div class="remediation">Upgrade to version 7.1.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-137197</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">fast-uri 3.1.8</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-110095 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 3.1.9</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">fast-uri vulnerable to improper path equivalence in relative reference normalization</p>
+  <div class="remediation">Upgrade to version 3.1.9 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-xhq7-xmqj-769h" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-110095</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">fast-uri 3.1.8</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-110180 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 3.1.9</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">fast-uri vulnerable to host confusion via unchecked WHATWG host canonicalization</p>
+  <div class="remediation">Upgrade to version 3.1.9 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-wjr9-j795-jxcr" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-110180</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">fast-uri 3.1.8</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-110725 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 3.1.9</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">fast-uri vulnerable to scheme injection via an unescaped first-segment colon in suffix references</p>
+  <div class="remediation">Upgrade to version 3.1.9 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-333x-w4r6-6crp" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-110725</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">follow-redirects 1.16.1</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-116689 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.16.2</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom credentials can follow redirects</p>
+  <div class="remediation">Upgrade to version 1.16.2 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-mrwp-f3q8-3g9p" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-116689</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">http-proxy-middleware 4.2.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140103 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 4.2.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival</p>
+  <div class="remediation">Upgrade to version 4.2.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-vp89-2qrg-8fwc" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140103</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">http-proxy-middleware 2.0.10</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140103 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 2.0.11</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival</p>
+  <div class="remediation">Upgrade to version 2.0.11 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-vp89-2qrg-8fwc" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140103</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-118774 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: Certificate signature verified with the issuer&#39;s RSA signature scheme</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-9wg5-mj3p-v49q" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-118774</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-118775 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: ASN.1 OID first arc truncation in asn1.oidToDer</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-4642-5mcj-2rqw" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-118775</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-118776 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: Incomplete PKCS#7 padding validation in AES/DES CBC and ECB decryption</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-2vgq-wchc-25w7" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-118776</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-118777 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: Prototype Pollution in forge.http cookie handling via a malicious Set-Cookie</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-6wvx-3r32-xmcg" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-118777</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-118778 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: TLS client crash when the server sends no certificate</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-525v-9gp9-w22h" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-118778</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-118780 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: verifyCertificateChain() removes trusted CA certificates with the same subject from the CA store</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-4487-j8r4-4g2f" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-118780</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-119186 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: AES-GCM authentication bypass via unvalidated tagLength option</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-5cwg-6vw7-rj6p" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-119186</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-119189 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: X.509 pathLenConstraint not enforced by verifyCertificateChain() for CA certificates without keyUsage</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-h46v-rmh6-fq4f" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-119189</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-119190 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: X.509 basicConstraints bypass in verifyCertificateChain() via deprecated extension OIDs 2.5.29.10 and 2.5.29.13</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-5x38-2vff-x55p" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-119190</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-125332 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: TLS client crash on an unsupported ServerHello compression method</p>
+  <div class="remediation">Upgrade to version 1.4.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-w4xr-hqv8-ch44" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-125332</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-125333 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: ReDoS in forge.http response header and cookie trimming</p>
+  <div class="remediation">Upgrade to version 1.4.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-6cv4-p8m7-4r25" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-125333</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-125334 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: TLS client crash on a handshake record received without a session</p>
+  <div class="remediation">Upgrade to version 1.4.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-j8rw-jp99-435v" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-125334</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-125335 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: Ed25519 signature verification accepts small-order public keys</p>
+  <div class="remediation">Upgrade to version 1.4.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-6889-vf6x-f3g5" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-125335</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-140099 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.4</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus</p>
+  <div class="remediation">Upgrade to version 1.4.4 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-w73w-hhm4-q25p" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-140099</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">postcss-selector-parser 6.1.4</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-104844 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 6.1.5</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion</p>
+  <div class="remediation">Upgrade to version 6.1.5 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-rj75-hqrm-r3gf" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-104844</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">serialize-javascript 6.0.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-34043 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 7.0.5</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Serialize JavaScript has CPU Exhaustion Denial of Service via crafted array-like objects</p>
+  <div class="remediation">Upgrade to version 7.0.5 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-qj8w-gfj5-8c6v" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-34043</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">serialize-javascript 6.0.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> GHSA-5c6j-r48x-rmvq | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 7.0.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Serialize JavaScript is Vulnerable to RCE via RegExp.flags and Date.prototype.toISOString()</p>
+  <div class="remediation">Upgrade to version 7.0.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-5c6j-r48x-rmvq" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">GHSA-5c6j-r48x-rmvq</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">serialize-javascript 4.0.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> GHSA-5c6j-r48x-rmvq | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 7.0.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Serialize JavaScript is Vulnerable to RCE via RegExp.flags and Date.prototype.toISOString()</p>
+  <div class="remediation">Upgrade to version 7.0.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-5c6j-r48x-rmvq" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">GHSA-5c6j-r48x-rmvq</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">tools.jackson.core:jackson-databind 3.1.5</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-83557 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/pom.xml</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 3.1.6</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> maven</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">jackson-databind: Comparable missing from DefaultBaseTypeLimitingValidator&#39;s unsafe base types (incomplete PolymorphicTypeValidator denylist)</p>
+  <div class="remediation">Upgrade to version 3.1.6 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-gx83-3vf8-gh7j" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-83557</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">underscore 1.13.6</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-27601 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.13.8</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Underscore has unlimited recursion in _.flatten and _.isEqual, potential for DoS attack</p>
+  <div class="remediation">Upgrade to version 1.13.8 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-qpx9-hpmf-5gmw" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-27601</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">webpack-dev-server 4.15.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2025-30359 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 5.2.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">webpack-dev-server users&#39; source code may be stolen when they access a malicious web site</p>
+  <div class="remediation">Upgrade to version 5.2.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-4v9v-hfq4-rm2v" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2025-30359</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">webpack-dev-server 4.15.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-6402 | CVSS: 7.5</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 5.2.4</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">webpack-dev-server vulnerable to cross-origin source code exposure on non-HTTPS origins</p>
+  <div class="remediation">Upgrade to version 5.2.4 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-79cf-xcqc-c78w" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-6402</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">cross-spawn 7.0.6</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-137198 | CVSS: 0.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 7.1.0</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">cross-spawn: Argument injection on Windows via backslashes before a double quote</p>
+  <div class="remediation">Upgrade to version 7.1.0 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-137198</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">cross-spawn 7.0.6</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-137199 | CVSS: 0.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 7.1.0</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">cross-spawn: Command injection on Windows when spawning batch files</p>
+  <div class="remediation">Upgrade to version 7.1.0 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-137199</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">glob 7.2.3</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-144291 | CVSS: 0.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 14.0.6</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces</p>
+  <div class="remediation">Upgrade to version 14.0.6 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-144291</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">postcss 7.0.39</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-69153 | CVSS: 0.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 8.5.23</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset</p>
+  <div class="remediation">Upgrade to version 8.5.23 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-fxqj-rqcc-2cmp" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-69153</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">serialize-javascript 6.0.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-115754 | CVSS: 0.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 7.1.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Serialize JavaScript: Cross-site scripting (XSS) via unescaped &lt;/script at the end of a serialized function body</p>
+  <div class="remediation">Upgrade to version 7.1.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-m5mm-p8h7-m29v" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-115754</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ea580c">HIGH</span><span class="finding-title">serialize-javascript 4.0.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-115754 | CVSS: 0.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 7.1.3</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Serialize JavaScript: Cross-site scripting (XSS) via unescaped &lt;/script at the end of a serialized function body</p>
+  <div class="remediation">Upgrade to version 7.1.3 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-m5mm-p8h7-m29v" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-115754</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ca8a04">MEDIUM</span><span class="finding-title">@tootallnate/once 1.1.2</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-3449 | CVSS: 5.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 2.0.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">@tootallnate/once vulnerable to Incorrect Control Flow Scoping</p>
+  <div class="remediation">Upgrade to version 2.0.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-vpq2-c234-7xj6" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-3449</a></div>
+</div>
+<div class="finding">
+  <div class="finding-header"><span class="badge" style="background:#ca8a04">MEDIUM</span><span class="finding-title">node-forge 1.4.0</span></div>
+  <div class="finding-meta">
+    <div class="meta-item"><strong>CVE:</strong> CVE-2026-118781 | CVSS: 5.0</div>
+    <div class="meta-item"><strong>Manifest:</strong> /scan/frontend/package-lock.json</div>
+    <div class="meta-item"><strong>Fixed in:</strong> 1.4.1</div>
+    <div class="meta-item"><strong>Ecosystem:</strong> npm</div>
+  </div>
+  <p style="color:#94a3b8;font-size:0.875rem">Forge: Denial of Service via infinite loop in BigInteger.modInverse() with negative input (incomplete fix of CVE-2026-33891)</p>
+  <div class="remediation">Upgrade to version 1.4.1 or higher. See: <a href="https://osv.dev/vulnerability/GHSA-h6cr-wjv9-3cpp" rel="noopener noreferrer nofollow" target="_blank" style="color:#38bdf8">CVE-2026-118781</a></div>
+</div></div></div>
+<div style="text-align:center;padding:2rem;color:#475569;font-size:0.875rem">
+  Generated by <strong>DrogonSec Security Scanner</strong> | Aligned with OWASP Top 10:2025
+</div>
+</body></html>

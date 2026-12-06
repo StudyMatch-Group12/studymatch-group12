@@ -66,10 +66,27 @@ O passo foi testado com quatro situações: relatório real (válido), JSON em f
 
 ## Verificação e novo scan
 
-Backend (`./mvnw test`): 116 testes sem falhas. Frontend: 29 testes e build. O novo scan corre automaticamente neste PR e os números finais ficam no comentário do Drogonsec e no artefacto. Este documento não os repete porque dependem do scan do PR.
+Backend (`./mvnw test`): 116 testes sem falhas. Frontend: 29 testes e build.
+
+O scan foi repetido no PR (2026-12-06, 19:33 UTC) e os relatórios completos estão guardados em [antes](evidence/triagem-dependencias/antes/drogonsec-report.json) e [depois](evidence/triagem-dependencias/depois/drogonsec-report.json) (HTML na mesma pasta):
+
+| Medida | Antes | Depois |
+| --- | --- | --- |
+| Alertas no total | 101 | 48 |
+| Critical | 47 | 22 |
+| High | 37 | 10 |
+| Medium | 2 | 1 |
+| Low | 15 | 15 |
+| Dependências do backend (`pom.xml`) | 11 | **0** |
+| Dependências do frontend | 73 | 33 |
+| Segredos | 2 (1 HIGH, 1 LOW) | 1 (LOW, fixture de teste) |
+
+Os 33 alertas de dependências que sobram são exatamente os que esta triagem justifica (11 pacotes, 12 versões, do `react-scripts`: `websocket-driver`, `webpack-dev-server`, `postcss`, `svgo`, `serialize-javascript`, `nth-check`, `uuid`, `webpack-dev-middleware`, `glob`, `underscore` e `@tootallnate/once`), por isso 84 − 51 corrigidos = 33. Os alertas de código (SAST) passaram de 15 para 14 e continuam fora desta issue.
+
+Este scan correu sobre o commit anterior à regeneração do `package-lock.json` com o npm 10. Comparei os dois ficheiros e as versões dos 21 pacotes sinalizados são as mesmas.
 
 ## Limitações
 
 - O Drogonsec e o `npm audit` contam de forma diferente (101 alertas contra 69 vulnerabilidades) e o Drogonsec atribui CVSS 9.0 a quase tudo o que classifica como Critical.
 - A aplicabilidade foi avaliada pelo caminho de dependência e pela procura no código compilado, não por uma tentativa de exploração.
-- As versões do Tomcat e do Jackson vêm das tabelas do Spring Boot 4.1.3; a confirmação independente é o novo scan.
+- O novo scan confirma o backend: deixou de haver alertas no `pom.xml`.
