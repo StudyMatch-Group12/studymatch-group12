@@ -14,6 +14,24 @@ public class GroupMatcher {
     }
 
     public List<List<Long>> generate(List<Candidate> candidates) {
+        validateCandidates(candidates);
+        List<Integer> sizes = GroupSizePolicy.forStudentCount(candidates.size());
+        Set<Long> competencyIds = new TreeSet<>();
+        for (Candidate candidate : candidates) {
+            competencyIds.addAll(candidate.levels().keySet());
+        }
+
+        List<List<Candidate>> groups = new ArrayList<>();
+        sizes.forEach(ignored -> groups.add(new ArrayList<>()));
+        for (Candidate candidate : orderedCandidates(candidates, competencyIds)) {
+            groups.get(selectGroup(groups, sizes, candidate, competencyIds)).add(candidate);
+        }
+        return groups.stream()
+            .map(group -> group.stream().map(Candidate::studentId).toList())
+            .toList();
+    }
+
+    private void validateCandidates(List<Candidate> candidates) {
         if (candidates == null || candidates.size() < 4) {
             throw new IllegalArgumentException(
                 "São necessários pelo menos 4 estudantes"
@@ -29,13 +47,9 @@ public class GroupMatcher {
             throw new IllegalArgumentException("Estudantes repetidos");
         }
 
-        List<Integer> sizes = groupSizes(candidates.size());
+    }
 
-        Set<Long> competencyIds = new TreeSet<>();
-        for (Candidate candidate : candidates) {
-            competencyIds.addAll(candidate.levels().keySet());
-        }
-
+    private List<Candidate> orderedCandidates(List<Candidate> candidates, Set<Long> competencyIds) {
         List<Candidate> ordered = new ArrayList<>(candidates);
         ordered.sort(
             Comparator.comparingDouble(
@@ -44,61 +58,32 @@ public class GroupMatcher {
             ).reversed().thenComparing(Candidate::studentId)
         );
 
-        List<List<Candidate>> groups = new ArrayList<>();
-        for (int ignored : sizes) {
-            groups.add(new ArrayList<>());
-        }
-
-        for (Candidate candidate : ordered) {
-            int chosen = -1;
-            double best = Double.NEGATIVE_INFINITY;
-
-            for (int i = 0; i < groups.size(); i++) {
-                List<Candidate> group = groups.get(i);
-                if (group.size() >= sizes.get(i)) {
-                    continue;
-                }
-
-                double score = group.isEmpty()
-                    ? 1_000_000 - i
-                    : 10 * complementarity(
-                        group, candidate, competencyIds
-                    ) - groupStrength(group, competencyIds);
-
-                if (score > best) {
-                    best = score;
-                    chosen = i;
-                }
-            }
-
-            groups.get(chosen).add(candidate);
-        }
-
-        return groups.stream()
-            .map(group -> group.stream()
-                .map(Candidate::studentId)
-                .toList())
-            .toList();
+        return ordered;
     }
 
-    private List<Integer> groupSizes(int count) {
-        // Encontra 5b + 4a = count.
-        for (int fives = count / 5; fives >= 0; fives--) {
-            int remaining = count - 5 * fives;
-            if (remaining % 4 == 0) {
-                List<Integer> sizes = new ArrayList<>();
-                for (int i = 0; i < fives; i++) {
-                    sizes.add(5);
-                }
-                for (int i = 0; i < remaining / 4; i++) {
-                    sizes.add(4);
-                }
-                return sizes;
+    private int selectGroup(List<List<Candidate>> groups, List<Integer> sizes,
+            Candidate candidate, Set<Long> competencyIds) {
+        int chosen = -1;
+        double best = Double.NEGATIVE_INFINITY;
+        for (int i = 0; i < groups.size(); i++) {
+            List<Candidate> group = groups.get(i);
+            if (group.size() >= sizes.get(i)) {
+                continue;
+            }
+            double score = score(group, candidate, competencyIds, i);
+            // Strict comparison preserves the first group's deterministic tie-break.
+            if (score > best) {
+                best = score;
+                chosen = i;
             }
         }
-        throw new IllegalArgumentException(
-            "Não é possível formar apenas grupos de 4 ou 5"
-        );
+        return chosen;
+    }
+
+    private double score(List<Candidate> group, Candidate candidate,
+            Set<Long> competencyIds, int groupIndex) {
+        return group.isEmpty() ? 1_000_000 - groupIndex
+            : 10 * complementarity(group, candidate, competencyIds) - groupStrength(group, competencyIds);
     }
 
     private double average(
