@@ -136,4 +136,4 @@ PasswordHash.create("<palavra-passe local escolhida>")
 /exit
 ```
 
-Copiar o resultado completo para `GROUP_ADMIN_PASSWORD_HASH`. Em PowerShell, usar aspas simples para preservar os separadores `$`. N?o colocar a palavra-passe real em ficheiros partilhados ou no Git. Configurar as vari?veis no mesmo terminal antes de arrancar o backend. O ficheiro `.env.example` cont?m apenas campos vazios para as credenciais.
+Copiar o resultado completo para `GROUP_ADMIN_PASSWORD_HASH`. Em PowerShell, usar aspas simples para preservar os separadores `$`. Não colocar a palavra-passe real em ficheiros partilhados ou no Git. Configurar as variáveis no mesmo terminal antes de arrancar o backend. O ficheiro `.env.example` contém apenas campos vazios para as credenciais.
